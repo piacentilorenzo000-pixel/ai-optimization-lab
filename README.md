@@ -37,6 +37,13 @@ Partito come pipeline Bug Bounty locale, oggi raccoglie **tutto il metodo**:
 capire dove finiscono VRAM, token e soldi e costruire uno stack ordinato,
 privato e veloce su hardware consumer (**RTX 4060 · 8 GB**).
 
+**Progetto collegato:** [appunti-bugbounty](https://github.com/piacentilorenzo000-pixel/appunti-bugbounty),
+write-up IT/EN dei laboratori PortSwigger Web Security Academy
+(Access Control, API Testing, Authentication, Business Logic).
+
+> Tecniche da usare solo su laboratori, account propri o programmi
+> VDP/BBP che lo consentono. Vedi [SECURITY.md](SECURITY.md).
+
 <br>
 
 ## Mappa dell'ecosistema
@@ -246,7 +253,7 @@ ollama pull qwen3.5:9b
 
 ### Prima e dopo la pulizia del prompt (2026-12-27)
 
-Avevo per sbaglio incollato tutto l'output di `ollama show --modelfile` (licenza Apache 2.0 compresa) nel system prompt di `tutor-cloud`. Le prime 5 chiamate nei log di OpenRouter (05:33–05:34 e 18:24–18:25) sono tutte **prima** del fix; l'ultima (19:28) è la prima **dopo** averlo ripulito — stesso modello (`GLM 5.4` su `Modal`), stessa chiave (`openwebui-TUTOR`).
+Avevo per sbaglio incollato tutto l'output di `ollama show --modelfile` (licenza Apache 2.0 compresa) nel system prompt di `tutor-cloud`. Le prime 5 chiamate nei log di OpenRouter (05:33–05:34 e 18:24–18:25) sono tutte **prima** del fix; l'ultima (19:28) è la prima **dopo** averlo ripulito — stesso modello (`GLM 5.4` su `Modal`), stessa API key dedicata.
 
 | Confronto | Prima (5 req) | Dopo (19:28) | Differenza reale |
 | :--- | :--- | :--- | :--- |
@@ -258,7 +265,7 @@ Avevo per sbaglio incollato tutto l'output di `ollama show --modelfile` (licenza
 | Velocità · TTFT · Finish | 187.1–397.5 tok/s · 0.31–0.81s · 5× `stop` | 243.3 tok/s · 0.33s · `stop` | Stabili su `Modal` |
 
 > [!TIP]
-> **Il dato più assurdo:** la chiamata delle 05:33 ha scritto solo 96 token (quattro volte meno del test delle 19:28), eppure è costata quasi il doppio perché **il 91,7% della spesa era solo input inutile**. Sulle 5 chiamate pre-fix si sono bruciati `15.635` token extra (~$0.02189, cioè il **38,2%** della spesa pre-fix).
+> **Il dato più assurdo:** la chiamata delle 05:33 ha scritto solo 96 token (quattro volte meno del test delle 19:28), eppure è costata quasi il doppio perché **il 91,7% della spesa era input, e circa il 69% della spesa era prompt superfluo**. Sulle 5 chiamate pre-fix si sono bruciati `15.635` token extra (~$0.02189, cioè il **38,2%** della spesa pre-fix).
 
 <details><summary>Dettagli completi e controllo onesto sulle due risposte lunghe</summary>
 
@@ -340,8 +347,8 @@ app pulita al posto di tenere schede browser sparse:
 <summary><b>Apri: comandi rapidi (setup e pre-filtro JS)</b></summary>
 
 ```bash
-# Clona (dopo la rinomina su GitHub)
-git clone [https://github.com/piacentilorenzo000-pixel/ai-optimization-lab.git](https://github.com/piacentilorenzo000-pixel/ai-optimization-lab.git)
+# Clona
+git clone https://github.com/piacentilorenzo000-pixel/ai-optimization-lab.git
 cd ai-optimization-lab
 
 # Isola un target di studio (gitignored in automatico)

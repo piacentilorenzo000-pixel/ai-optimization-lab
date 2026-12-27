@@ -31,6 +31,21 @@ GPU tuning, Open WebUI, cost-aware OpenRouter, and Gemini skills.**
 
 ---
 
+## What's here (and why)
+
+It started as a local bug bounty pipeline and now collects **the whole
+method**: finding where VRAM, tokens and money go, and building a tidy,
+private, fast stack on consumer hardware (**RTX 4060 · 8 GB**).
+
+**Related project:** [appunti-bugbounty](https://github.com/piacentilorenzo000-pixel/appunti-bugbounty),
+IT/EN write-ups of PortSwigger Web Security Academy labs
+(Access Control, API Testing, Authentication, Business Logic).
+
+> Use these techniques only on labs, your own accounts, or VDP/BBP
+> programs that allow them. See [SECURITY.md](SECURITY.md).
+
+<br>
+
 ## Ecosystem Map
 
 ```mermaid
@@ -210,7 +225,7 @@ ollama pull qwen3.5:9b
 
 ### Before and after cleaning up the prompt (2026-12-27)
 
-I accidentally pasted the full output of `ollama show --modelfile` (Apache 2.0 license included) into `tutor-cloud`'s system prompt. The first 5 calls in my OpenRouter logs (05:33–05:34 AM and 06:24–06:25 PM) are all **before** the fix; the last one (07:28 PM) is the first run **after** stripping it down — same model (`GLM 5.4` on `Modal`), same key (`openwebui-TUTOR`).
+I accidentally pasted the full output of `ollama show --modelfile` (Apache 2.0 license included) into `tutor-cloud`'s system prompt. The first 5 calls in my OpenRouter logs (05:33–05:34 AM and 06:24–06:25 PM) are all **before** the fix; the last one (07:28 PM) is the first run **after** stripping it down — same model (`GLM 5.4` on `Modal`), same dedicated API key.
 
 | Comparison | Before (5 req) | After (07:28 PM) | Real delta |
 | :--- | :--- | :--- | :--- |
@@ -222,7 +237,7 @@ I accidentally pasted the full output of `ollama show --modelfile` (Apache 2.0 l
 | Speed · TTFT · Finish | 187.1–397.5 tok/s · 0.31–0.81s · 5× `stop` | 243.3 tok/s · 0.33s · `stop` | Steady on `Modal` |
 
 > [!TIP]
-> **The wildest row:** 05:33 AM only generated 96 tokens (4× shorter than the 07:28 PM check), yet cost almost twice as much because **91.7% of the bill was pure dead input**. Across those 5 pre-fix calls alone, the bloated prompt burned `15,635` extra input tokens (~$0.02189, or **38.2%** of the entire pre-fix spend).
+> **The wildest row:** 05:33 AM only generated 96 tokens (4× shorter than the 07:28 PM check), yet cost almost twice as much because **91.7% of the bill was input, and about 69% of the bill was avoidable prompt bloat**. Across those 5 pre-fix calls alone, the bloated prompt burned `15,635` extra input tokens (~$0.02189, or **38.2%** of the entire pre-fix spend).
 
 <details><summary>Full breakdown and fair check on the two longer replies</summary>
 
@@ -280,6 +295,23 @@ isolated: WebUI `:3000`, Ollama `:11434`, Burp `:8080`.
 - **RAG IT/EN friction:** `all-MiniLM-L6-v2` struggles with mixed-language
   queries; manually call `#vdp-core` when citations are empty.
 - **Golden rule:** a `200 OK` proves nothing until verified in Burp.
+
+</details>
+
+<details>
+<summary><b>Open: quick commands (setup and JS pre-filter)</b></summary>
+
+```bash
+# Clone
+git clone https://github.com/piacentilorenzo000-pixel/ai-optimization-lab.git
+cd ai-optimization-lab
+
+# Isolate a study target (gitignored automatically)
+cp -r targets/_template targets/<program-name>
+
+# Pre-filter a heavy JS bundle before handing it to vdp-jsrecon
+python3 scripts/recon_filter.py /path/to/bundle.js --max-per-cat 25
+```
 
 </details>
 
