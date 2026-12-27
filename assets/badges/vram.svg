@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="28" viewBox="0 0 200 28" role="img" aria-label="RTX 4060: 8GB · 100% GPU">
+  <clipPath id="r"><rect width="200" height="28" rx="5" fill="#fff"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="82" height="28" fill="#1e293b"/>
+    <rect x="82" width="118" height="28" fill="#10b981"/>
+  </g>
+  <rect x="0.5" y="0.5" width="199" height="27" rx="4.5" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+  <g font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" letter-spacing="0.7" fill="#ffffff" text-rendering="geometricPrecision">
+    <text x="41.0" y="17.8">RTX 4060</text>
+    <text x="141.0" y="17.8">8GB · 100% GPU</text>
+  </g>
+</svg>

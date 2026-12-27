@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="125" height="28" viewBox="0 0 125 28" role="img" aria-label="GEMINI: SKILLS">
+  <clipPath id="r"><rect width="125" height="28" rx="5" fill="#fff"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="65" height="28" fill="#1e293b"/>
+    <rect x="65" width="60" height="28" fill="#0891b2"/>
+  </g>
+  <rect x="0.5" y="0.5" width="124" height="27" rx="4.5" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+  <g font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" letter-spacing="0.7" fill="#ffffff" text-rendering="geometricPrecision">
+    <text x="32.5" y="17.8">GEMINI</text>
+    <text x="95.0" y="17.8">SKILLS</text>
+  </g>
+</svg>

@@ -5,11 +5,17 @@
 **A hands-on lab on getting the most out of local and cloud AI:
 GPU tuning, Open WebUI, cost-aware OpenRouter, and Gemini skills.**
 
-[![Ollama](https://img.shields.io/badge/OLLAMA-QWEN3.5%3A9B-059669?style=for-the-badge)](https://ollama.com)
-[![VRAM](https://img.shields.io/badge/RTX%204060-8GB%20%7C%20100%25%20GPU-10b981?style=for-the-badge)](#2--local-stack--qwen-on-rtx-4060)
-[![OpenRouter](https://img.shields.io/badge/CLOUD-ZDR%20%2B%20CAP%20%2410-7c3aed?style=for-the-badge)](#3--openrouter-and-cost-audit)
-[![Skills](https://img.shields.io/badge/GEMINI-SKILLS-0891b2?style=for-the-badge)](#4--gemini-skills-for-token-savings)
-[![License](https://img.shields.io/badge/LICENSE-MIT-334155?style=for-the-badge)](LICENSE)
+<p align="center">
+  <a href="https://ollama.com"><img src="assets/badges/ollama.svg" height="28" alt="OLLAMA | QWEN3.5:9B"></a>
+  &nbsp;
+  <a href="#2--local-stack--qwen-on-rtx-4060"><img src="assets/badges/vram.svg" height="28" alt="RTX 4060 | 8GB · 100% GPU"></a>
+  &nbsp;
+  <a href="#3--openrouter-and-cost-audit"><img src="assets/badges/openrouter.svg" height="28" alt="CLOUD | ZDR + CAP $10"></a>
+  &nbsp;
+  <a href="#4--gemini-skills-for-token-savings"><img src="assets/badges/skills.svg" height="28" alt="GEMINI | SKILLS"></a>
+  &nbsp;
+  <a href="LICENSE"><img src="assets/badges/license.svg" height="28" alt="LICENSE | MIT"></a>
+</p>
 
 [Italiano](README.md) · **English**
 
@@ -91,7 +97,7 @@ flowchart TB
 `Sky` UI · `Emerald` Local GPU · `Amber` RAG `vdp-core` ·
 `Violet` OpenRouter Cloud · `Cyan` Skills & scripts
 
----
+<br>
 
 ## Bug Bounty Pipeline
 
@@ -130,7 +136,7 @@ flowchart TB
   class OUT done
 ```
 
----
+<br>
 
 ## 1 · Repository Layout
 
@@ -141,7 +147,7 @@ flowchart TB
 | `scripts/recon_filter.py` | Zero-dep Python regex pre-filter for JS |
 | `targets/_template/` | Empty per-target starter (local copies gitignored) |
 
----
+<br>
 
 ## 2 · Local Stack · Qwen on RTX 4060
 
@@ -180,7 +186,7 @@ ollama pull qwen3.5:9b
 
 </details>
 
----
+<br>
 
 ## 3 · OpenRouter and Cost Audit
 
@@ -199,26 +205,34 @@ ollama pull qwen3.5:9b
 
 ---
 
-
 <!-- post-cleanup-openrouter-2026-12-27 -->
+<br>
+
 ### Before and after cleaning up the prompt (2026-12-27)
 
-I accidentally pasted the full output of `ollama show --modelfile` (Apache 2.0 license included) into `tutor-cloud`'s system prompt. The first 5 calls in my OpenRouter logs are all before the fix; the last one (07:28 PM) is the first run after stripping it down, same model and provider (`GLM 5.4` on `Modal`, key `openwebui-TUTOR`).
+I accidentally pasted the full output of `ollama show --modelfile` (Apache 2.0 license included) into `tutor-cloud`'s system prompt. The first 5 calls in my OpenRouter logs (05:33–05:34 AM and 06:24–06:25 PM) are all **before** the fix; the last one (07:28 PM) is the first run **after** stripping it down — same model (`GLM 5.4` on `Modal`), same key (`openwebui-TUTOR`).
 
-| Comparison | Before (5 req: 05:33-05:34 AM, 06:24-06:25 PM) | After (1 req: 07:28 PM) | Real delta |
-| --- | --- | --- | --- |
-| Input / request | 3,272-4,879 tok (avg 3,946) | **819 tok** | **-79.2% (4.8x less)** |
-| Avg cost / request | **$0.01148** ($0.05739 total) | **$0.00284** ($0.0028362) | **-75.3% (4.0x cheaper)** |
-| Similar output (05:34 AM vs 07:28 PM) | 4,879 in / 438 out -> **$0.00876** | 819 in / 384 out -> **$0.00284** | **-83.2% in / -67.6% cost (3.1x cheaper)** |
-| Shortest reply (05:33 AM vs 07:28 PM) | 3,326 in / 96 out -> **$0.00508** | 819 in / 384 out -> **$0.00284** | **4x less output yet 1.8x costlier** |
-| Calls per $10/month | ~871 (avg) / ~1,142 (05:34 AM) | **~3,526** | **3.1x-4.0x more calls** |
-| Speed / TTFT / Finish | 187.1-397.5 tok/s / 0.31-0.81 s / 5x `stop` | 243.3 tok/s / 0.33 s / `stop` | Steady on `Modal` |
+| Comparison | Before (5 req) | After (07:28 PM) | Real delta |
+| :--- | :--- | :--- | :--- |
+| Input / request | 3,272–4,879 tok (avg 3,946) | **819 tok** | **−79.2% (4.8× less)** |
+| Avg cost / request | **$0.01148** ($0.05739 total) | **$0.00284** | **−75.3% (4.0× cheaper)** |
+| Similar output (05:34 AM vs 07:28 PM) | 4,879 in / 438 out → **$0.00876** | 819 in / 384 out → **$0.00284** | **−83.2% in · −67.6% cost** |
+| Shortest reply (05:33 AM vs 07:28 PM) | 3,326 in / 96 out → **$0.00508** | 819 in / 384 out → **$0.00284** | **4× less output, yet 1.8× costlier** |
+| Calls per $10/month | ~871 (avg) / ~1,142 (05:34 AM) | **~3,526** | **3.1×–4.0× more calls** |
+| Speed · TTFT · Finish | 187.1–397.5 tok/s · 0.31–0.81s · 5× `stop` | 243.3 tok/s · 0.33s · `stop` | Steady on `Modal` |
 
-The funniest row is 05:33 AM: it only generated 96 tokens (4x shorter than the 07:28 PM check), yet cost almost twice as much because **91.7% of the bill was pure dead input**. Across just those 5 pre-fix calls, the bloated prompt wasted `15,635` extra input tokens (~$0.02189, or **38.2%** of the entire pre-fix spend).
+> [!TIP]
+> **The wildest row:** 05:33 AM only generated 96 tokens (4× shorter than the 07:28 PM check), yet cost almost twice as much because **91.7% of the bill was pure dead input**. Across those 5 pre-fix calls alone, the bloated prompt burned `15,635` extra input tokens (~$0.02189, or **38.2%** of the entire pre-fix spend).
 
-To be fair on the comparison: the 06:24 PM (3,360 out, $0.0211) and 06:25 PM (2,042 out, $0.0143) calls also had much longer answers. Holding their output constant and swapping only the input to 819 tok would still have cut them from ~$0.02107 to ~$0.01593 (-24.4%) and from ~$0.01425 to ~$0.01013 (-28.9%).
+<details><summary>Full breakdown and fair check on the two longer replies</summary>
 
-*24h cumulative total (all 6 calls): 20,549 in / 7,131 out (27,680 tok), ~$0.06023 ($0.06015 exact at `Modal`'s $1.40/1M input and $4.40/1M output, 0 cached tokens). On the 07:28 PM call, 122 of the 384 output tokens were `reasoning_tokens`.*
+- The 06:24 PM (3,360 out, $0.0211) and 06:25 PM (2,042 out, $0.0143) calls also had much longer answers. Holding their output constant and swapping only the input to 819 tok would still have cut them from ~$0.02107 to ~$0.01593 (−24.4%) and from ~$0.01425 to ~$0.01013 (−28.9%).
+- **24h total (all 6 calls):** 20,549 in / 7,131 out (27,680 tok), ~$0.06023 ($0.06015 exact at `Modal`'s `$1.40/1M` input, `$4.40/1M` output, `0` cached tokens).
+- On the 07:28 PM call, the exact cost is `$0.0028362`, and 122 of the 384 output tokens were `reasoning_tokens`.
+
+</details>
+
+<br>
 
 ## 4 · Gemini Skills for Token Savings
 
@@ -228,7 +242,7 @@ paths, conventions, and known bugs in every new chat:
 - **`assistente-git`** — WSL workflows, IT/EN READMEs, idempotent scripts, commits.
 - **`BURP` tutor** — graduated hints, HTTP analysis, post-lab debriefs.
 
----
+<br>
 
 ## 5 · Native `OpenWebUI.exe`
 
@@ -238,7 +252,7 @@ direct `127.0.0.1` / `::1` probes (avoids `localhost` IPv6 stalls), and
 `IsMainAppWindow` filtering so context menus never flicker. Ports stay
 isolated: WebUI `:3000`, Ollama `:11434`, Burp `:8080`.
 
----
+<br>
 
 ## 6 · Bugs Caught and Limits
 
@@ -268,6 +282,8 @@ isolated: WebUI `:3000`, Ollama `:11434`, Burp `:8080`.
 - **Golden rule:** a `200 OK` proves nothing until verified in Burp.
 
 </details>
+
+<br>
 
 ---
 

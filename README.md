@@ -5,11 +5,17 @@
 **Laboratorio pratico per far rendere al massimo AI locale e cloud:
 tuning GPU, Open WebUI, OpenRouter senza sprechi e skill Gemini.**
 
-[![Ollama](https://img.shields.io/badge/OLLAMA-QWEN3.5%3A9B-059669?style=for-the-badge)](https://ollama.com)
-[![VRAM](https://img.shields.io/badge/RTX%204060-8GB%20%7C%20100%25%20GPU-10b981?style=for-the-badge)](#2--stack-locale--qwen-e-rtx-4060)
-[![OpenRouter](https://img.shields.io/badge/CLOUD-ZDR%20%2B%20CAP%20%2410-7c3aed?style=for-the-badge)](#3--openrouter-e-audit-costi)
-[![Skills](https://img.shields.io/badge/GEMINI-SKILLS-0891b2?style=for-the-badge)](#4--skill-gemini-per-risparmiare)
-[![License](https://img.shields.io/badge/LICENSE-MIT-334155?style=for-the-badge)](LICENSE)
+<p align="center">
+  <a href="https://ollama.com"><img src="assets/badges/ollama.svg" height="28" alt="OLLAMA | QWEN3.5:9B"></a>
+  &nbsp;
+  <a href="#2--stack-locale--qwen-e-rtx-4060"><img src="assets/badges/vram.svg" height="28" alt="RTX 4060 | 8GB · 100% GPU"></a>
+  &nbsp;
+  <a href="#3--openrouter-e-audit-costi"><img src="assets/badges/openrouter.svg" height="28" alt="CLOUD | ZDR + CAP $10"></a>
+  &nbsp;
+  <a href="#4--skill-gemini-per-risparmiare"><img src="assets/badges/skills.svg" height="28" alt="GEMINI | SKILLS"></a>
+  &nbsp;
+  <a href="LICENSE"><img src="assets/badges/license.svg" height="28" alt="LICENSE | MIT"></a>
+</p>
 
 **Italiano** · [English](README.en.md)
 
@@ -31,7 +37,7 @@ Partito come pipeline Bug Bounty locale, oggi raccoglie **tutto il metodo**:
 capire dove finiscono VRAM, token e soldi e costruire uno stack ordinato,
 privato e veloce su hardware consumer (**RTX 4060 · 8 GB**).
 
----
+<br>
 
 ## Mappa dell'ecosistema
 
@@ -105,7 +111,7 @@ flowchart TB
 `Viola` Cloud OpenRouter ·
 `Ciano` Skill e script
 
----
+<br>
 
 ## Pipeline Bug Bounty
 
@@ -148,7 +154,7 @@ flowchart TB
   class OUT done
 ```
 
----
+<br>
 
 ## 1 · Mappa dei file nel repo
 
@@ -159,7 +165,7 @@ flowchart TB
 | `scripts/recon_filter.py` | Pre-filtro regex (solo stdlib Python) per JS |
 | `targets/_template/` | Template vuoto isolato (`.gitignore` protegge i dati) |
 
----
+<br>
 
 ## 2 · Stack Locale · Qwen e RTX 4060
 
@@ -208,7 +214,7 @@ ollama pull qwen3.5:9b
 
 </details>
 
----
+<br>
 
 ## 3 · OpenRouter e audit costi
 
@@ -235,26 +241,34 @@ ollama pull qwen3.5:9b
 
 ---
 
-
 <!-- post-cleanup-openrouter-2026-12-27 -->
+<br>
+
 ### Prima e dopo la pulizia del prompt (2026-12-27)
 
-Avevo per sbaglio incollato l'output intero di `ollama show --modelfile` (con tutta la licenza Apache 2.0) nel system prompt di `tutor-cloud`. Le prime 5 chiamate nei log di OpenRouter sono tutte pre-fix; l'ultima (19:28) è la prima dopo averlo ripulito, usando sempre lo stesso modello (`GLM 5.4` su `Modal`, chiave `openwebui-TUTOR`).
+Avevo per sbaglio incollato tutto l'output di `ollama show --modelfile` (licenza Apache 2.0 compresa) nel system prompt di `tutor-cloud`. Le prime 5 chiamate nei log di OpenRouter (05:33–05:34 e 18:24–18:25) sono tutte **prima** del fix; l'ultima (19:28) è la prima **dopo** averlo ripulito — stesso modello (`GLM 5.4` su `Modal`), stessa chiave (`openwebui-TUTOR`).
 
-| Confronto | Prima (5 req: 05:33-05:34, 18:24-18:25) | Dopo (1 req: 19:28) | Cosa cambia |
-| --- | --- | --- | --- |
-| Input / richiesta | 3.272-4.879 tok (media 3.946) | **819 tok** | **-79,2% (4,8x meno)** |
-| Costo medio / chiamata | **$0.01148** ($0.05739 tot.) | **$0.00284** ($0.0028362) | **-75,3% (4,0x meno)** |
-| Risposta simile (05:34 vs 19:28) | 4.879 in / 438 out -> **$0.00876** | 819 in / 384 out -> **$0.00284** | **-83,2% in / -67,6% costo (3,1x meno)** |
-| Risposta corta (05:33 vs 19:28) | 3.326 in / 96 out -> **$0.00508** | 819 in / 384 out -> **$0.00284** | **4x meno output ma 1,8x piu cara** |
-| Chiamate con $10/mese | ~871 (media) / ~1.142 (05:34) | **~3.526** | **3,1x-4,0x in piu** |
-| Velocita / TTFT / Finish | 187.1-397.5 tok/s / 0.31-0.81 s / 5x `stop` | 243.3 tok/s / 0.33 s / `stop` | Stabili su `Modal` |
+| Confronto | Prima (5 req) | Dopo (19:28) | Differenza reale |
+| :--- | :--- | :--- | :--- |
+| Input / richiesta | 3.272–4.879 tok (media 3.946) | **819 tok** | **−79,2% (4,8× meno)** |
+| Costo medio / chiamata | **$0.01148** ($0.05739 tot.) | **$0.00284** | **−75,3% (4,0× meno)** |
+| Risposta simile (05:34 vs 19:28) | 4.879 in / 438 out → **$0.00876** | 819 in / 384 out → **$0.00284** | **−83,2% in · −67,6% costo** |
+| Risposta corta (05:33 vs 19:28) | 3.326 in / 96 out → **$0.00508** | 819 in / 384 out → **$0.00284** | **4× meno output, ma 1,8× più cara** |
+| Chiamate con $10/mese | ~871 (media) / ~1.142 (05:34) | **~3.526** | **3,1×–4,0× in più** |
+| Velocità · TTFT · Finish | 187.1–397.5 tok/s · 0.31–0.81s · 5× `stop` | 243.3 tok/s · 0.33s · `stop` | Stabili su `Modal` |
 
-La cosa assurda è proprio la riga delle 05:33: ha scritto solo 96 token (quattro volte meno del test delle 19:28), eppure è costata quasi il doppio perché **il 91,7% della spesa era solo input inutile**. Sulle 5 chiamate pre-fix si sono bruciati `15.635` token di input in più (~$0.02189, cioè il **38,2%** dell'intera bolletta pre-fix).
+> [!TIP]
+> **Il dato più assurdo:** la chiamata delle 05:33 ha scritto solo 96 token (quattro volte meno del test delle 19:28), eppure è costata quasi il doppio perché **il 91,7% della spesa era solo input inutile**. Sulle 5 chiamate pre-fix si sono bruciati `15.635` token extra (~$0.02189, cioè il **38,2%** della spesa pre-fix).
 
-Per correttezza: nelle chiamate delle 18:24 (3.360 out, $0.0211) e 18:25 (2.042 out, $0.0143) ha inciso molto anche l'output lungo; tenendo fissi quei due output e tagliando solo l'input a 819 tok sarebbero scese da ~$0.02107 a ~$0.01593 (-24,4%) e da ~$0.01425 a ~$0.01013 (-28,9%).
+<details><summary>Dettagli completi e controllo onesto sulle due risposte lunghe</summary>
 
-*Totale cumulativo 24h (tutte e 6 le chiamate): 20.549 in / 7.131 out (27.680 tok), ~$0.06023 ($0.06015 a tariffa esatta `Modal`: $1.40/1M input, $4.40/1M output, 0 cached tokens). Nel test delle 19:28, 122 dei 384 token di output sono `reasoning_tokens`.*
+- Nelle chiamate delle 18:24 (3.360 out, $0.0211) e 18:25 (2.042 out, $0.0143) ha pesato molto anche l'output lungo. Tenendo fermi quei due output e tagliando solo l'input a 819 tok sarebbero scese comunque da ~$0.02107 a ~$0.01593 (−24,4%) e da ~$0.01425 a ~$0.01013 (−28,9%).
+- **Totale 24h (tutte e 6 le chiamate):** 20.549 in / 7.131 out (27.680 tok), ~$0.06023 ($0.06015 esatti a tariffa `Modal`: `$1.40/1M` input, `$4.40/1M` output, `0` cached tokens).
+- Nel test delle 19:28 il costo esatto è `$0.0028362`, e 122 dei 384 token di output sono `reasoning_tokens`.
+
+</details>
+
+<br>
 
 ## 4 · Skill Gemini per risparmiare
 
@@ -277,7 +291,7 @@ si ripetono hardware, percorsi e convenzioni a ogni nuova chat:
 
 </details>
 
----
+<br>
 
 ## 5 · `OpenWebUI.exe` nativo
 
@@ -289,7 +303,7 @@ app pulita al posto di tenere schede browser sparse:
 - Filtro `IsMainAppWindow` (ignora popup/menu contestuali, zero flicker).
 - Porte isolate: WebUI `:3000` · Ollama `:11434` · Burp `:8080`.
 
----
+<br>
 
 ## 6 · Errori trovati e limiti
 
@@ -338,6 +352,8 @@ python3 scripts/recon_filter.py /percorso/bundle.js --max-per-cat 25
 ```
 
 </details>
+
+<br>
 
 ---
 
