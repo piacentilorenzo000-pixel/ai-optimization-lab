@@ -1,31 +1,33 @@
 <div align="center">
 
-# Imparare a Sfruttare e Ottimizzare l'IA
+# Imparare a sfruttare e ottimizzare l'IA
 
-**Laboratorio pratico per far rendere al massimo AI locale e cloud:
-tuning GPU, Open WebUI, OpenRouter senza sprechi e skill Gemini.**
+**Prove pratiche con AI locale e cloud:
+tuning GPU, Open WebUI, costi su OpenRouter e skill Gemini.**
 
 <p align="center">
   <a href="https://ollama.com"><img src="assets/badges/ollama.svg" height="28" alt="OLLAMA | QWEN3.5:9B"></a>
   &nbsp;
-  <a href="#2--stack-locale--qwen-e-rtx-4060"><img src="assets/badges/vram.svg" height="28" alt="RTX 4060 | 8GB · 100% GPU"></a>
+  <a href="#stack-locale-qwen-su-rtx-4060"><img src="assets/badges/vram.svg" height="28" alt="RTX 4060 | 8GB · 100% GPU"></a>
   &nbsp;
-  <a href="#3--openrouter-e-audit-costi"><img src="assets/badges/openrouter.svg" height="28" alt="CLOUD | ZDR + CAP $10"></a>
+  <a href="#openrouter-e-audit-costi"><img src="assets/badges/openrouter.svg" height="28" alt="CLOUD | ZDR + CAP $10"></a>
   &nbsp;
-  <a href="#4--skill-gemini-per-risparmiare"><img src="assets/badges/skills.svg" height="28" alt="GEMINI | SKILLS"></a>
+  <a href="#skill-gemini-per-risparmiare"><img src="assets/badges/skills.svg" height="28" alt="GEMINI | SKILLS"></a>
   &nbsp;
   <a href="LICENSE"><img src="assets/badges/license.svg" height="28" alt="LICENSE | MIT"></a>
 </p>
 
 **Italiano** · [English](README.en.md)
 
+[Contenuto](#cosa-cè-qui-e-perché) ·
+[Comandi](#comandi-rapidi) ·
 [Mappa](#mappa-dellecosistema) ·
 [Pipeline VDP](#pipeline-bug-bounty) ·
-[Locale](#2--stack-locale--qwen-e-rtx-4060) ·
-[OpenRouter](#3--openrouter-e-audit-costi) ·
-[Skills](#4--skill-gemini-per-risparmiare) ·
-[Launcher](#5--openwebuiexe-nativo) ·
-[Errori](#6--errori-trovati-e-limiti)
+[Locale](#stack-locale-qwen-su-rtx-4060) ·
+[OpenRouter](#openrouter-e-audit-costi) ·
+[Skills](#skill-gemini-per-risparmiare) ·
+[Launcher](#launcher-nativo-openwebuiexe) ·
+[Errori](#errori-trovati-e-limiti)
 
 </div>
 
@@ -33,9 +35,9 @@ tuning GPU, Open WebUI, OpenRouter senza sprechi e skill Gemini.**
 
 ## Cosa c'è qui (e perché)
 
-Partito come pipeline Bug Bounty locale, oggi raccoglie **tutto il metodo**:
-capire dove finiscono VRAM, token e soldi e costruire uno stack ordinato,
-privato e veloce su hardware consumer (**RTX 4060 · 8 GB**).
+È partito come pipeline Bug Bounty locale. Ora raccoglie anche il lavoro
+fatto per capire dove finiscono VRAM, token e soldi e per tenere uno stack
+ordinato, privato e veloce su hardware consumer (**RTX 4060 · 8 GB**).
 
 **Progetto collegato:** [appunti-bugbounty](https://github.com/piacentilorenzo000-pixel/appunti-bugbounty),
 write-up IT/EN dei laboratori PortSwigger Web Security Academy
@@ -44,12 +46,37 @@ write-up IT/EN dei laboratori PortSwigger Web Security Academy
 > Tecniche da usare solo su laboratori, account propri o programmi
 > VDP/BBP che lo consentono. Vedi [SECURITY.md](SECURITY.md).
 
-<br>
+| Percorso | Ruolo |
+| :--- | :--- |
+| [`core/`](core/) | 6 schede `.md` (~21.5 KB) indicizzate in `vdp-core` |
+| [`prompts/`](prompts/) | System prompt puliti per i profili locali |
+| [`scripts/recon_filter.py`](scripts/recon_filter.py) | Pre-filtro regex (solo stdlib Python) per JS |
+| [`targets/_template/`](targets/_template/) | Template vuoto isolato (`.gitignore` protegge i dati) |
+
+| Scheda in `core/` | Tema |
+| :--- | :--- |
+| [`ai-llm-agentic-patterns.md`](core/ai-llm-agentic-patterns.md) | Pattern AI, LLM, RAG e agenti |
+| [`bizlogic-deep-patterns.md`](core/bizlogic-deep-patterns.md) | Business logic nei SaaS B2B |
+| [`js-openapi-signal-dictionary.md`](core/js-openapi-signal-dictionary.md) | Dizionario dei segnali in JS, OpenAPI e HTTP |
+| [`triage-severity-anti-fp.md`](core/triage-severity-anti-fp.md) | Triage, severity e falsi positivi |
+| [`report-template.md`](core/report-template.md) | Template per i report VDP |
+| [`pre-submit-checklist.md`](core/pre-submit-checklist.md) | Checklist prima dell'invio |
+
+## Comandi rapidi
+
+```bash
+# Clona
+git clone https://github.com/piacentilorenzo000-pixel/ai-optimization-lab.git
+cd ai-optimization-lab
+
+# Isola un target di studio (gitignored in automatico)
+cp -r targets/_template targets/<nome-programma>
+
+# Pre-filtra un bundle JS pesante prima di passarlo a vdp-jsrecon
+python3 scripts/recon_filter.py /percorso/bundle.js --max-per-cat 25
+```
 
 ## Mappa dell'ecosistema
-
-> Usa i comandi pan/zoom in basso a destra del grafico GitHub per
-> esplorare i 4 layer, oppure clicca i link rapidi in alto.
 
 ```mermaid
 flowchart TB
@@ -118,8 +145,6 @@ flowchart TB
 `Viola` Cloud OpenRouter ·
 `Ciano` Skill e script
 
-<br>
-
 ## Pipeline Bug Bounty
 
 Flusso colorato `JS → BizLogic → Burp → Report`.
@@ -161,20 +186,7 @@ flowchart TB
   class OUT done
 ```
 
-<br>
-
-## 1 · Mappa dei file nel repo
-
-| Percorso | Ruolo |
-| :--- | :--- |
-| `core/` | 6 schede `.md` (~21.5 KB) indicizzate in `vdp-core` |
-| `prompts/` | System prompt puliti per i profili locali |
-| `scripts/recon_filter.py` | Pre-filtro regex (solo stdlib Python) per JS |
-| `targets/_template/` | Template vuoto isolato (`.gitignore` protegge i dati) |
-
-<br>
-
-## 2 · Stack Locale · Qwen e RTX 4060
+## Stack locale: Qwen su RTX 4060
 
 Variabili **permanenti su Windows** (PowerShell) per tenere `qwen3.5:9b`
 (`Q4_K_M`, `6.6 GB`) al 100% su GPU con contesto `8192`:
@@ -221,9 +233,7 @@ ollama pull qwen3.5:9b
 
 </details>
 
-<br>
-
-## 3 · OpenRouter e audit costi
+## OpenRouter e audit costi
 
 - **URL:** `https://openrouter.ai/api/v1` *(testo puro, mai link Markdown)*
 - **Auth:** `Bearer` con API key dedicata + tetto mensile (`$10 / month`)
@@ -246,11 +256,7 @@ ollama pull qwen3.5:9b
 > **l'intera licenza Apache 2.0** (~10k+ caratteri = ~2.000–2.500+ token
 > sprecati a ogni messaggio). Estrai sempre solo `ollama show --system`.
 
----
-
 <!-- post-cleanup-openrouter-2026-12-27 -->
-<br>
-
 ### Prima e dopo la pulizia del prompt (2026-12-27)
 
 Avevo per sbaglio incollato tutto l'output di `ollama show --modelfile` (licenza Apache 2.0 compresa) nel system prompt di `tutor-cloud`. Le prime 5 chiamate nei log di OpenRouter (05:33–05:34 e 18:24–18:25) sono tutte **prima** del fix; l'ultima (19:28) è la prima **dopo** averlo ripulito — stesso modello (`GLM 5.4` su `Modal`), stessa API key dedicata.
@@ -275,9 +281,7 @@ Avevo per sbaglio incollato tutto l'output di `ollama show --modelfile` (licenza
 
 </details>
 
-<br>
-
-## 4 · Skill Gemini per risparmiare
+## Skill Gemini per risparmiare
 
 Istruzioni persistenti modulari attivate da parole chiave corte, così non
 si ripetono hardware, percorsi e convenzioni a ogni nuova chat:
@@ -298,9 +302,7 @@ si ripetono hardware, percorsi e convenzioni a ogni nuova chat:
 
 </details>
 
-<br>
-
-## 5 · `OpenWebUI.exe` nativo
+## Launcher nativo `OpenWebUI.exe`
 
 Wrapper desktop **C# (.NET Framework 4.x)** per aprire Open WebUI come
 app pulita al posto di tenere schede browser sparse:
@@ -310,9 +312,7 @@ app pulita al posto di tenere schede browser sparse:
 - Filtro `IsMainAppWindow` (ignora popup/menu contestuali, zero flicker).
 - Porte isolate: WebUI `:3000` · Ollama `:11434` · Burp `:8080`.
 
-<br>
-
-## 6 · Errori trovati e limiti
+## Errori trovati e limiti
 
 <details>
 <summary><b>Apri: bug di configurazione risolti in questi giorni</b></summary>
@@ -343,30 +343,10 @@ app pulita al posto di tenere schede browser sparse:
 
 </details>
 
-<details>
-<summary><b>Apri: comandi rapidi (setup e pre-filtro JS)</b></summary>
-
-```bash
-# Clona
-git clone https://github.com/piacentilorenzo000-pixel/ai-optimization-lab.git
-cd ai-optimization-lab
-
-# Isola un target di studio (gitignored in automatico)
-cp -r targets/_template targets/<nome-programma>
-
-# Pre-filtra un bundle JS pesante prima di passarlo a vdp-jsrecon
-python3 scripts/recon_filter.py /percorso/bundle.js --max-per-cat 25
-```
-
-</details>
-
-<br>
-
 ---
 
 <div align="center">
 
-Progetto personale di apprendimento continuo — hardware consumer,
-zero fumo e numeri reali. · **Licenza: [MIT](LICENSE)**
+Progetto personale di studio, su hardware consumer. · **Licenza: [MIT](LICENSE)**
 
 </div>

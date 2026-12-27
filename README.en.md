@@ -2,30 +2,32 @@
 
 # Learning to Leverage & Optimize AI
 
-**A hands-on lab on getting the most out of local and cloud AI:
-GPU tuning, Open WebUI, cost-aware OpenRouter, and Gemini skills.**
+**Hands-on experiments with local and cloud AI:
+GPU tuning, Open WebUI, OpenRouter costs and Gemini skills.**
 
 <p align="center">
   <a href="https://ollama.com"><img src="assets/badges/ollama.svg" height="28" alt="OLLAMA | QWEN3.5:9B"></a>
   &nbsp;
-  <a href="#2--local-stack--qwen-on-rtx-4060"><img src="assets/badges/vram.svg" height="28" alt="RTX 4060 | 8GB · 100% GPU"></a>
+  <a href="#local-stack-qwen-on-rtx-4060"><img src="assets/badges/vram.svg" height="28" alt="RTX 4060 | 8GB · 100% GPU"></a>
   &nbsp;
-  <a href="#3--openrouter-and-cost-audit"><img src="assets/badges/openrouter.svg" height="28" alt="CLOUD | ZDR + CAP $10"></a>
+  <a href="#openrouter-and-cost-audit"><img src="assets/badges/openrouter.svg" height="28" alt="CLOUD | ZDR + CAP $10"></a>
   &nbsp;
-  <a href="#4--gemini-skills-for-token-savings"><img src="assets/badges/skills.svg" height="28" alt="GEMINI | SKILLS"></a>
+  <a href="#gemini-skills-for-token-savings"><img src="assets/badges/skills.svg" height="28" alt="GEMINI | SKILLS"></a>
   &nbsp;
   <a href="LICENSE"><img src="assets/badges/license.svg" height="28" alt="LICENSE | MIT"></a>
 </p>
 
 [Italiano](README.md) · **English**
 
+[Contents](#whats-here-and-why) ·
+[Commands](#quick-commands) ·
 [Map](#ecosystem-map) ·
 [VDP Pipeline](#bug-bounty-pipeline) ·
-[Local](#2--local-stack--qwen-on-rtx-4060) ·
-[OpenRouter](#3--openrouter-and-cost-audit) ·
-[Skills](#4--gemini-skills-for-token-savings) ·
-[Launcher](#5--native-openwebuiexe) ·
-[Lessons](#6--bugs-caught-and-limits)
+[Local](#local-stack-qwen-on-rtx-4060) ·
+[OpenRouter](#openrouter-and-cost-audit) ·
+[Skills](#gemini-skills-for-token-savings) ·
+[Launcher](#native-openwebuiexe-launcher) ·
+[Lessons](#bugs-caught-and-limits)
 
 </div>
 
@@ -33,8 +35,8 @@ GPU tuning, Open WebUI, cost-aware OpenRouter, and Gemini skills.**
 
 ## What's here (and why)
 
-It started as a local bug bounty pipeline and now collects **the whole
-method**: finding where VRAM, tokens and money go, and building a tidy,
+It started as a local bug bounty pipeline. It now also collects the work
+done to find out where VRAM, tokens and money go, and to keep a tidy,
 private, fast stack on consumer hardware (**RTX 4060 · 8 GB**).
 
 **Related project:** [appunti-bugbounty](https://github.com/piacentilorenzo000-pixel/appunti-bugbounty),
@@ -44,7 +46,35 @@ IT/EN write-ups of PortSwigger Web Security Academy labs
 > Use these techniques only on labs, your own accounts, or VDP/BBP
 > programs that allow them. See [SECURITY.md](SECURITY.md).
 
-<br>
+| Path | Role |
+| :--- | :--- |
+| [`core/`](core/) | 6 `.md` cards (~21.5 KB) indexed in `vdp-core` |
+| [`prompts/`](prompts/) | Clean system prompts for local profiles |
+| [`scripts/recon_filter.py`](scripts/recon_filter.py) | Zero-dep Python regex pre-filter for JS |
+| [`targets/_template/`](targets/_template/) | Empty per-target starter (local copies gitignored) |
+
+| Card in `core/` | Topic |
+| :--- | :--- |
+| [`ai-llm-agentic-patterns.md`](core/ai-llm-agentic-patterns.md) | AI, LLM, RAG and agentic patterns |
+| [`bizlogic-deep-patterns.md`](core/bizlogic-deep-patterns.md) | Business logic in B2B SaaS |
+| [`js-openapi-signal-dictionary.md`](core/js-openapi-signal-dictionary.md) | Signal dictionary for JS, OpenAPI and HTTP |
+| [`triage-severity-anti-fp.md`](core/triage-severity-anti-fp.md) | Triage, severity and false positives |
+| [`report-template.md`](core/report-template.md) | VDP report template |
+| [`pre-submit-checklist.md`](core/pre-submit-checklist.md) | Pre-submission checklist |
+
+## Quick commands
+
+```bash
+# Clone
+git clone https://github.com/piacentilorenzo000-pixel/ai-optimization-lab.git
+cd ai-optimization-lab
+
+# Isolate a study target (gitignored automatically)
+cp -r targets/_template targets/<program-name>
+
+# Pre-filter a heavy JS bundle before handing it to vdp-jsrecon
+python3 scripts/recon_filter.py /path/to/bundle.js --max-per-cat 25
+```
 
 ## Ecosystem Map
 
@@ -112,8 +142,6 @@ flowchart TB
 `Sky` UI · `Emerald` Local GPU · `Amber` RAG `vdp-core` ·
 `Violet` OpenRouter Cloud · `Cyan` Skills & scripts
 
-<br>
-
 ## Bug Bounty Pipeline
 
 ```mermaid
@@ -151,20 +179,10 @@ flowchart TB
   class OUT done
 ```
 
-<br>
+## Local stack: Qwen on RTX 4060
 
-## 1 · Repository Layout
-
-| Path | Role |
-| :--- | :--- |
-| `core/` | 6 `.md` cards (~21.5 KB) indexed in `vdp-core` |
-| `prompts/` | Clean system prompts for local profiles |
-| `scripts/recon_filter.py` | Zero-dep Python regex pre-filter for JS |
-| `targets/_template/` | Empty per-target starter (local copies gitignored) |
-
-<br>
-
-## 2 · Local Stack · Qwen on RTX 4060
+Persistent **Windows** variables (PowerShell) to keep `qwen3.5:9b`
+(`Q4_K_M`, `6.6 GB`) 100% on the GPU with an `8192` context:
 
 ```powershell
 [Environment]::SetEnvironmentVariable("OLLAMA_FLASH_ATTENTION", "1", "User")
@@ -172,6 +190,8 @@ flowchart TB
 # Quit & reopen Ollama from tray, then:
 ollama pull qwen3.5:9b
 ```
+
+### VRAM and speed curve (`Ollama 0.40.26`, `think: false`)
 
 | Context | VRAM | Processor | Speed | Note |
 | :---: | :---: | :---: | :---: | :--- |
@@ -199,18 +219,29 @@ ollama pull qwen3.5:9b
 | `git-assistant` | `z-ai/glm-5.4` | `4096` | `0.15 / 0` | — | OFF |
 | `ia-locale` | `z-ai/glm-5.4` | `4096` | `0.2 / 0` | — | OFF |
 
+- `presence_penalty: 0` everywhere (the old `1.5` penalized IDs/CWEs).
+- `num_predict: 4096` always an integer (`int`), never the string `"4096"`.
+- No Ollama-only keys (`num_ctx`, `top_k`, `repeat_last_n`) on cloud presets.
+- Hide base models from the dropdown **without deleting them**.
+
 </details>
 
-<br>
+## OpenRouter and cost audit
 
-## 3 · OpenRouter and Cost Audit
-
-- **URL:** `https://openrouter.ai/api/v1` (plain text, never Markdown link)
+- **URL:** `https://openrouter.ai/api/v1` *(plain text, never a Markdown link)*
+- **Auth:** dedicated `Bearer` API key with a monthly cap (`$10 / month`)
 - **Privacy:** ZDR `All models` ON · prompt logging OFF · Provisional blocked
-- **Budget:** Dedicated Bearer key capped at `$10 / month`, cookie fwd OFF
-- **First 5-call snapshot (`2026-12-27`):** `z-ai/glm-5.4` via `Modal`,
-  `26.5K` tokens, `$0.06`, `~187–398 tok/s`, TTFT `~0.31–0.81 s`,
-  cache hit `0.0%`, blended `$2.16/1M`, input `3,272–4,879 tok/req`.
+- **Security:** cookie forwarding `OFF` · `web/image/video: OFF` everywhere
+
+### First 5-call snapshot (`2026-12-27`)
+
+| Metric | Observed value |
+| :--- | :--- |
+| Model / Provider | `z-ai/glm-5.4` · `Modal` |
+| Tokens / Spend | `26.5K` (`~19.7K` in / `~6.7K` out) · **`$0.06`** |
+| Speed / TTFT | `~187–398 tok/s` · `~0.31–0.81 s` |
+| Cache hit / Blended | `0.0%` · `$2.16 / 1M` |
+| Input per request | **`3,272–4,879 tok`** *(inflated, see below)* |
 
 > [!WARNING]
 > **Biggest cost lesson:** pasting full `ollama show --modelfile` into
@@ -218,11 +249,7 @@ ollama pull qwen3.5:9b
 > **Apache 2.0 license** (~10k+ chars = ~2,000–2,500+ wasted input tokens
 > per message). Always extract `ollama show --system <model>` only.
 
----
-
 <!-- post-cleanup-openrouter-2026-12-27 -->
-<br>
-
 ### Before and after cleaning up the prompt (2026-12-27)
 
 I accidentally pasted the full output of `ollama show --modelfile` (Apache 2.0 license included) into `tutor-cloud`'s system prompt. The first 5 calls in my OpenRouter logs (05:33–05:34 AM and 06:24–06:25 PM) are all **before** the fix; the last one (07:28 PM) is the first run **after** stripping it down — same model (`GLM 5.4` on `Modal`), same dedicated API key.
@@ -247,29 +274,38 @@ I accidentally pasted the full output of `ollama show --modelfile` (Apache 2.0 l
 
 </details>
 
-<br>
+## Gemini skills for token savings
 
-## 4 · Gemini Skills for Token Savings
+Persistent, modular instructions activated by short keywords, so hardware,
+paths and conventions are not repeated in every new chat:
 
-Modular, trigger-activated instructions eliminate re-explaining hardware,
-paths, conventions, and known bugs in every new chat:
-- **`IA LOCALE` / `IA VDP`** — RTX 4060 baseline, OpenRouter audits, JSON patches.
-- **`assistente-git`** — WSL workflows, IT/EN READMEs, idempotent scripts, commits.
-- **`BURP` tutor** — graduated hints, HTTP analysis, post-lab debriefs.
+| Trigger / Skill | What it handles | What it saves |
+| :--- | :--- | :--- |
+| **`IA LOCALE` / `IA VDP`** | RTX 4060, OpenRouter, JSON patches, logs | No recap from scratch |
+| **`assistente-git`** | WSL, IT/EN READMEs, idempotent scripts | No broken paths or badges |
+| **`BURP` tutor** | Graduated hints, HTTP, post-lab debriefs | Fewer vague turns |
 
-<br>
+<details>
+<summary><b>Open: 4 rules that actually save tokens</b></summary>
 
-## 5 · Native `OpenWebUI.exe`
+1. **Separate baseline and workflow:** switch models by editing a few lines.
+2. **`Gotchas` log:** every solved bug becomes a fixed rule.
+3. **JSON patches via Python:** always start from `models-export-*.json`.
+4. **Lean prompts:** no YAML frontmatter, licenses or dumps in prompts.
 
-Lightweight C# (`.NET Framework 4.x`) desktop wrapper: single-instance
-`Mutex` + `AppUserModelID`, DWM dark title bar (`--force-dark-mode`),
-direct `127.0.0.1` / `::1` probes (avoids `localhost` IPv6 stalls), and
-`IsMainAppWindow` filtering so context menus never flicker. Ports stay
-isolated: WebUI `:3000`, Ollama `:11434`, Burp `:8080`.
+</details>
 
-<br>
+## Native `OpenWebUI.exe` launcher
 
-## 6 · Bugs Caught and Limits
+**C# (.NET Framework 4.x)** desktop wrapper that opens Open WebUI as a clean
+app instead of scattered browser tabs:
+- Single instance + dedicated taskbar icon (`Mutex` + `AppUserModelID`).
+- Dark DWM title bar + `--force-dark-mode`.
+- Direct `127.0.0.1` and `::1` probes instead of `localhost` (no IPv6 lag).
+- `IsMainAppWindow` filter (ignores popups and context menus, no flicker).
+- Isolated ports: WebUI `:3000` · Ollama `:11434` · Burp `:8080`.
+
+## Bugs caught and limits
 
 <details>
 <summary><b>Open: real issues fixed so far</b></summary>
@@ -298,30 +334,11 @@ isolated: WebUI `:3000`, Ollama `:11434`, Burp `:8080`.
 
 </details>
 
-<details>
-<summary><b>Open: quick commands (setup and JS pre-filter)</b></summary>
-
-```bash
-# Clone
-git clone https://github.com/piacentilorenzo000-pixel/ai-optimization-lab.git
-cd ai-optimization-lab
-
-# Isolate a study target (gitignored automatically)
-cp -r targets/_template targets/<program-name>
-
-# Pre-filter a heavy JS bundle before handing it to vdp-jsrecon
-python3 scripts/recon_filter.py /path/to/bundle.js --max-per-cat 25
-```
-
-</details>
-
-<br>
-
 ---
 
 <div align="center">
 
-Personal continuous-learning lab built on consumer hardware. ·
+Personal study project, on consumer hardware. ·
 **License: [MIT](LICENSE)**
 
 </div>
