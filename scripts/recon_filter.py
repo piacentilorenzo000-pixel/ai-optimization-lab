@@ -57,7 +57,7 @@ RULES = [
         "bizlogic",
         0,
         re.MULTILINE | re.IGNORECASE,
-        r"""^(?:(?:POST|PUT|PATCH|DELETE)\s+\S*(?:checkout|cart|order|billing|invoice|refund|coupon|promo|voucher|redeem|credit|wallet|transfer|withdraw|deposit|trial|subscription|plan|seat|invite|referral|approve|confirm|verify|cancel|void|hold|reserve|export)\S*|(?:Idempotency-Key|X-Forwarded-[A-Za-z-]+|X-Original-URL|X-Rewrite-URL|X-HTTP-Method-Override|Origin|Referer):.*)$""",
+        r"""^(?:(?:POST|PUT|PATCH|DELETE)\s+\S*(?:checkout|cart|order|billing|invoice|refund|coupon|promo|voucher|redeem|credit|wallet|transfer|withdraw|deposit|trial|subscription|plan|seat|invite|referral|approve|confirm|verify|cancel|void|hold|reserve|export)\S*(?:[ \t]+HTTP/\d(?:\.\d)?)?[ \t]*|(?:Idempotency-Key|X-Forwarded-[A-Za-z-]+|X-Original-URL|X-Rewrite-URL|X-HTTP-Method-Override|Origin|Referer):.*)$""",
     ),
 ]
 
