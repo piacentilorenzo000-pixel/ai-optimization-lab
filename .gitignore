@@ -10,7 +10,18 @@ recon_out/
 
 # Segreti, database locali e screenshot
 .env
+.env.*
+!.env.example
 *.env
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+cookies*.txt
+*.pcap
+*.pcapng
 *.db
 *.sqlite*
 *.log
