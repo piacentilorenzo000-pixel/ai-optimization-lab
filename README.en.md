@@ -54,6 +54,14 @@ Three write-ups from my other repo:
 
 ## 🔄 Bug Bounty Pipeline
 
+`JS → BizLogic → Burp → Report` flow.
+**Golden rule:** the AI never confirms a bug; the red block is always the
+manual check.
+
+**Where the data goes:** the `vdp-*` profiles run locally only. The cloud
+ones are just `tutor-cloud`, `git-assistant` and `ia-locale`
+([preset table](docs/en/local-stack.md)).
+
 ```mermaid
 flowchart TB
   IN["JS Bundle / OpenAPI<br/>(recon_filter.py)"]
@@ -111,7 +119,7 @@ IT/EN write-ups of PortSwigger Web Security Academy labs
 | [`bizlogic-deep-patterns.md`](core/bizlogic-deep-patterns.md) | Business logic in B2B SaaS |
 | [`js-openapi-signal-dictionary.md`](core/js-openapi-signal-dictionary.md) | Signal dictionary for JS, OpenAPI and HTTP |
 | [`triage-severity-anti-fp.md`](core/triage-severity-anti-fp.md) | Triage, severity and false positives |
-| [`report-template.md`](core/report-template.md) | VDP report template |
+| [`report-template.md`](core/report-template.md) | VDP report template ([filled-in sample](https://github.com/piacentilorenzo000-pixel/appunti-bugbounty/blob/main/en/report/sample-business-logic-05.md)) |
 | [`pre-submit-checklist.md`](core/pre-submit-checklist.md) | Pre-submission checklist |
 
 ## ⚡ Quick commands

@@ -20,7 +20,7 @@ Keywords: poc, proof, evidence, canary, triage, reproduction, sanitized.
 - **Race Condition:** minimal HTTP/2 burst (5-10 reqs, owned accounts) + `GET` proving persisted over-limit state.
 - **Output sink (Markdown exfil / XSS):** hit on tester's own canary listener or benign DOM proof only.
 
-### TRI-03 — High-Payout Conceptual Chains (B2B + AI)
+### TRI-03 — High-Impact Conceptual Chains (B2B + AI)
 Keywords: chaining, impact escalation, high, critical, business logic, agentic, rag.
 - **Indirect Injection -> Excessive Agency:** untrusted ticket/doc causes agent to invoke privileged write/refund/invite/export tool via service account.
 - **RAG ACL Desync -> Citation BOLA:** revoked/deleted doc still indexed -> returns `doc_id`/`signed_url` -> raw file download.

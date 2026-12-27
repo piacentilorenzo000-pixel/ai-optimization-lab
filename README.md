@@ -58,6 +58,10 @@ Flusso colorato `JS → BizLogic → Burp → Report`.
 **Regola d'oro:** l'AI non conferma mai una falla; il blocco rosso è
 sempre la verifica manuale.
 
+**Dove finiscono i dati:** i profili `vdp-*` girano solo in locale. In cloud
+ci sono soltanto `tutor-cloud`, `git-assistant` e `ia-locale`
+([tabella dei preset](docs/stack-locale.md)).
+
 ```mermaid
 flowchart TB
   IN["Bundle JS / OpenAPI<br/>(recon_filter.py)"]
@@ -115,7 +119,7 @@ write-up IT/EN dei laboratori PortSwigger Web Security Academy
 | [`bizlogic-deep-patterns.md`](core/bizlogic-deep-patterns.md) | Business logic nei SaaS B2B |
 | [`js-openapi-signal-dictionary.md`](core/js-openapi-signal-dictionary.md) | Dizionario dei segnali in JS, OpenAPI e HTTP |
 | [`triage-severity-anti-fp.md`](core/triage-severity-anti-fp.md) | Triage, severity e falsi positivi |
-| [`report-template.md`](core/report-template.md) | Template per i report VDP |
+| [`report-template.md`](core/report-template.md) | Template per i report VDP ([esempio compilato](https://github.com/piacentilorenzo000-pixel/appunti-bugbounty/blob/main/report/esempio-business-logic-05.md)) |
 | [`pre-submit-checklist.md`](core/pre-submit-checklist.md) | Checklist prima dell'invio |
 
 ## ⚡ Comandi rapidi
