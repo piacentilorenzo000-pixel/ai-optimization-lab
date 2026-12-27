@@ -5,7 +5,7 @@
 
 ## Severity & Rationale
 - Severity proposta: <Critical/High/Medium/Low>
-- Impatto reale (finanziario / tenant isolation / authz / integrita):
+- Impatto reale (finanziario / tenant isolation / authz / integrità):
 
 ## Summary
 2-3 righe secche sull'invariante di business violata e sulla causa radice.
@@ -21,7 +21,7 @@
 ~~~
 
 ## Impact
-Cosa puo fare un attaccante reale rispettando la gravita effettiva (senza esagerare).
+Cosa può fare un attaccante reale rispettando la gravità effettiva (senza esagerare).
 
 ## Remediation
 Fix lato server concreto (validazione invariante, vincolo DB, RBAC, atomicity).

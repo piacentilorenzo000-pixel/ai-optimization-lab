@@ -5,4 +5,4 @@
 - [ ] Test eseguiti solo su account di prova propri (safe harbor)
 - [ ] Impatto dimostrato in modo minimo e non distruttivo (zero DoS / data exfil di terzi)
 - [ ] PoC riproducibile da zero con cookie, token, API key e PII sanitizzati
-- [ ] Requisiti di eta/account/disclosure verificati nella policy o in `security.txt`
+- [ ] Requisiti di età/account/disclosure verificati nella policy o in `security.txt`
