@@ -1,160 +1,320 @@
 <div align="center">
 
-# Bug Bounty Local AI Toolkit
+# Imparare a Sfruttare e Ottimizzare l'IA
 
-**Una pipeline RAG 100% locale per studiare Business Logic, bundle JS e qualità dei report senza mandare nulla su API cloud.**
+**Laboratorio pratico per far rendere al massimo AI locale e cloud:
+tuning GPU, Open WebUI, OpenRouter senza sprechi e skill Gemini.**
 
-Gira su una singola **RTX 4060 (8 GB VRAM)** con **Ollama**, **`qwen3.5:9b`** e **Open WebUI**.
-
-![Ollama](https://img.shields.io/badge/Ollama-qwen3.5%3A9b-111827?style=for-the-badge)
-![Open WebUI](https://img.shields.io/badge/Open%20WebUI-RAG%20%2B%203%20Profiles-0f766e?style=for-the-badge)
-![GPU](https://img.shields.io/badge/VRAM-100%25%20RTX%204060%208GB-166534?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-334155?style=for-the-badge)
+[![Ollama](https://img.shields.io/badge/OLLAMA-QWEN3.5%3A9B-059669?style=for-the-badge)](https://ollama.com)
+[![VRAM](https://img.shields.io/badge/RTX%204060-8GB%20%7C%20100%25%20GPU-10b981?style=for-the-badge)](#2--stack-locale--qwen-e-rtx-4060)
+[![OpenRouter](https://img.shields.io/badge/CLOUD-ZDR%20%2B%20CAP%20%2410-7c3aed?style=for-the-badge)](#3--openrouter-e-audit-costi)
+[![Skills](https://img.shields.io/badge/GEMINI-SKILLS-0891b2?style=for-the-badge)](#4--skill-gemini-per-risparmiare)
+[![License](https://img.shields.io/badge/LICENSE-MIT-334155?style=for-the-badge)](LICENSE)
 
 **Italiano** · [English](README.en.md)
 
-[Pipeline](#come-funziona) · [Profili](#i-3-profili) · [Setup](#setup-rapido) · [Benchmark](#benchmark-reale-rtx-4060) · [Limiti](#onestamente-dove-sbaglia)
+[Mappa](#mappa-dellecosistema) ·
+[Pipeline VDP](#pipeline-bug-bounty) ·
+[Locale](#2--stack-locale--qwen-e-rtx-4060) ·
+[OpenRouter](#3--openrouter-e-audit-costi) ·
+[Skills](#4--skill-gemini-per-risparmiare) ·
+[Launcher](#5--openwebuiexe-nativo) ·
+[Errori](#6--errori-trovati-e-limiti)
 
 </div>
 
 ---
 
-## Perché l'ho fatto
+## Cosa c'è qui (e perché)
 
-Quando studi web e API security su un portatile o un fisso casalingo, ti scontri subito con due problemi: non vuoi incollare dump HTTP o appunti di target in giro sul cloud, e un LLM generico tende a inventare vulnerabilità inesistenti o gonfiare la severity su falsi positivi da *Informative*.
-
-Questo repo raccoglie la configurazione che uso per risolvere entrambi: **tutto in locale**, contesti puliti separati per fase, un RAG piccolo ma mirato (`vdp-core`) e prompt scritti apposta per **dirmi quando una prova non regge**, invece di assecondarmi.
-
-> [!IMPORTANT]
-> **Solo uso autorizzato.** Progetto nato per studio, laboratori legali e programmi VDP/Bug Bounty in scope (rispettando sempre safe harbor, policy del programma ed eventuali requisiti di età o autorizzazione della piattaforma). Non contiene target reali né exploit pronti: `targets/*` è bloccato dal `.gitignore`.
+Partito come pipeline Bug Bounty locale, oggi raccoglie **tutto il metodo**:
+capire dove finiscono VRAM, token e soldi e costruire uno stack ordinato,
+privato e veloce su hardware consumer (**RTX 4060 · 8 GB**).
 
 ---
 
-## Come funziona
+## Mappa dell'ecosistema
+
+> Usa i comandi pan/zoom in basso a destra del grafico GitHub per
+> esplorare i 4 layer, oppure clicca i link rapidi in alto.
 
 ```mermaid
 flowchart TB
-    A["Bundle JS / OpenAPI<br/>(opz. recon_filter.py)"] --> B["vdp-jsrecon<br/>J1-J8 · ctx 16k"]
-    B -->|"Handoff compatto"| C["vdp-bizlogic<br/>C1-C7 · ctx 8k"]
-    D[("vdp-core (RAG)<br/>6 schede .md")] -.-> C
-    C --> E["Burp Repeater<br/>Verifica manuale"]
-    E -->|"Prove osservate"| F["vdp-reporter<br/>Gate anti-N/A · ctx 8k"]
-    D -.-> F
+  subgraph UI["1 · Desktop e Open WebUI"]
+    direction LR
+    WIN["OpenWebUI.exe<br/>C# · Dark · Tray"]
+    OWUI["Open WebUI<br/>porta :3000"]
+    WIN --> OWUI
+  end
+
+  subgraph LOC["2 · Locale · RTX 4060 8GB"]
+    direction LR
+    OLL["Ollama :11434<br/>FA=1 · KV q8_0"]
+    QW["qwen3.5:9b<br/>8k GPU · 16k JS"]
+    KB[("vdp-core RAG<br/>6 schede .md")]
+    TUT["tutor-8k<br/>think: OFF"]
+    OLL --> QW
+    OLL --> TUT
+    KB -.-> QW
+  end
+
+  subgraph CLD["3 · Cloud · OpenRouter"]
+    direction LR
+    OR["OpenRouter API<br/>ZDR · Cap $10/m"]
+    GLM["z-ai/glm-5.4<br/>Modal · Web OFF"]
+    PC["3 Preset Cloud<br/>TUTOR · GIT · IA"]
+    OR --> GLM --> PC
+  end
+
+  subgraph SKL["4 · Gemini Skills e Script"]
+    direction LR
+    S1["IA LOCALE / VDP<br/>tuning & audit"]
+    S2["assistente-git<br/>IT/EN & commit"]
+    S3["BURP tutor<br/>lab & debrief"]
+    PY["Script Python<br/>patch JSON"]
+    S1 --> PY
+  end
+
+  OWUI --> OLL
+  OWUI --> OR
+  PY -.->|"import pulito"| OWUI
+  S1 -.->|"audit & regole"| OR
+
+  classDef ui fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#f0f9ff
+  classDef loc fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#ecfdf5
+  classDef rag fill:#451a03,stroke:#fbbf24,stroke-width:2px,color:#fffbeb
+  classDef cld fill:#2e1065,stroke:#c084fc,stroke-width:2px,color:#faf5ff
+  classDef skl fill:#164e63,stroke:#22d3ee,stroke-width:2px,color:#ecfeff
+
+  class WIN,OWUI ui
+  class OLL,QW,TUT loc
+  class KB rag
+  class OR,GLM,PC cld
+  class S1,S2,S3,PY skl
+
+  style UI fill:#0f172a,stroke:#38bdf8,stroke-dasharray:4 3,color:#7dd3fc
+  style LOC fill:#022c22,stroke:#34d399,stroke-dasharray:4 3,color:#6ee7b7
+  style CLD fill:#1e1033,stroke:#c084fc,stroke-dasharray:4 3,color:#d8b4fe
+  style SKL fill:#082f49,stroke:#22d3ee,stroke-dasharray:4 3,color:#67e8f9
 ```
 
-L'idea è semplice: **l'AI non conferma mai una falla**. Serve a filtrare rumore, trovare invarianti sospette e farti da revisore critico prima di scrivere un report.
-
-### Cosa c'è dentro il repo
-
-| Percorso | Ruolo |
-| :--- | :--- |
-| `core/` | 6 file `.md` (pattern, checklist pre-invio, dizionario segnali, template report) indicizzati nella knowledge base `vdp-core` |
-| `prompts/` | I 3 system prompt puliti: `jsrecon.system.txt`, `bizlogic.system.txt`, `reporter.system.txt` |
-| `targets/_template/` | Cartella base vuota (`scope.md`, `recon-endpoints.md`, `flows-notes.md`, `hypotheses.md`) da duplicare in locale per ogni programma |
-| `scripts/recon_filter.py` | Pre-filtro regex in solo Python stdlib per snellire bundle `.js` enormi prima di passarli a `vdp-jsrecon` |
-| `.gitignore` | Blocca `targets/*` (eccetto `_template/`), `recon_out/`, dump `.har`/`.burp`, DB e screenshot |
+**Legenda colori:**
+`Azzurro` Interfaccia ·
+`Verde` GPU locale ·
+`Ambra` RAG `vdp-core` ·
+`Viola` Cloud OpenRouter ·
+`Ciano` Skill e script
 
 ---
 
-## I 3 profili
+## Pipeline Bug Bounty
 
-Tutti usano **`qwen3.5:9b`** su Open WebUI. Strumenti integrati (memoria, web search, code interpreter, ecc.) **tutti spenti**: meno token sprecati, zero rischi di mischiare contesti tra sessioni diverse. Restano accesi solo `Visione`, `Caricamento file` e `Citazioni`.
+Flusso colorato `JS → BizLogic → Burp → Report`.
+**Regola d'oro:** l'AI non conferma mai una falla; il blocco rosso è
+sempre la verifica manuale.
 
-| Profilo | Cosa fa | `num_ctx` | `temp` / `pres_pen` | RAG |
-| :--- | :--- | :---: | :---: | :--- |
-| **`vdp-jsrecon`** | Analisi statica bundle JS, OpenAPI, GraphQL e segnali AI (`J1–J8`), con filtro falsi positivi (`pk_live_`, env client) e blocco *Handoff* pronto per la fase successiva | `16384` | `0.2` / `0.2` | Nessuno *(tutto il contesto agli snippet)* |
-| **`vdp-bizlogic`** | Pattern recognition su HTTP/flussi reali (`C1–C7`: pricing, FSM/workflow, race, multi-tenant, identity, parser/webhook, AI/RAG). Output unico + *Anti-FP* | `8192` | `0.3` / `1.5` | `vdp-core` |
-| **`vdp-reporter`** | Gatekeeper anti-`Informative`/`N/A` calibrato su HackerOne. Assegna uno dei 4 verdetti prima di scrivere una sola riga in inglese (`<MISSING_DATA>` invece di inventare) | `8192` | `0.2` / `0.2` | `vdp-core` |
+```mermaid
+flowchart TB
+  IN["Bundle JS / OpenAPI<br/>(recon_filter.py)"]
+  JS["vdp-jsrecon<br/>J1-J8 · ctx 16k"]
+  BL["vdp-bizlogic<br/>C1-C7 · ctx 8k"]
+  KB[("vdp-core (RAG)<br/>6 schede .md")]
+  BURP["Burp Repeater<br/>:8080 · Verifica manuale"]
+  REP["vdp-reporter<br/>Gate anti-N/A · ctx 8k"]
+  OUT["Report validato<br/>CVSS 3.1 vs 4.0"]
+
+  IN --> JS
+  JS -->|"Handoff compatto"| BL
+  KB -.->|"pattern BL/AI"| BL
+  BL -->|"1-2 ipotesi"| BURP
+  BURP -->|"Prove osservate"| REP
+  KB -.->|"TRI · template"| REP
+  REP --> OUT
+
+  classDef inp fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#f0f9ff
+  classDef recon fill:#164e63,stroke:#22d3ee,stroke-width:2px,color:#ecfeff
+  classDef logic fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#ecfdf5
+  classDef rag fill:#451a03,stroke:#fbbf24,stroke-width:2px,color:#fffbeb
+  classDef burp fill:#4c0519,stroke:#fb7185,stroke-width:2px,color:#fff1f2
+  classDef rep fill:#2e1065,stroke:#c084fc,stroke-width:2px,color:#faf5ff
+  classDef done fill:#14532d,stroke:#86efac,stroke-width:2px,color:#f0fdf4
+
+  class IN inp
+  class JS recon
+  class BL logic
+  class KB rag
+  class BURP burp
+  class REP rep
+  class OUT done
+```
+
+---
+
+## 1 · Mappa dei file nel repo
+
+| Percorso | Ruolo |
+| :--- | :--- |
+| `core/` | 6 schede `.md` (~21.5 KB) indicizzate in `vdp-core` |
+| `prompts/` | System prompt puliti per i profili locali |
+| `scripts/recon_filter.py` | Pre-filtro regex (solo stdlib Python) per JS |
+| `targets/_template/` | Template vuoto isolato (`.gitignore` protegge i dati) |
+
+---
+
+## 2 · Stack Locale · Qwen e RTX 4060
+
+Variabili **permanenti su Windows** (PowerShell) per tenere `qwen3.5:9b`
+(`Q4_K_M`, `6.6 GB`) al 100% su GPU con contesto `8192`:
+
+```powershell
+[Environment]::SetEnvironmentVariable("OLLAMA_FLASH_ATTENTION", "1", "User")
+[Environment]::SetEnvironmentVariable("OLLAMA_KV_CACHE_TYPE", "q8_0", "User")
+# Quit Ollama dalla tray, riaprilo, poi:
+ollama pull qwen3.5:9b
+```
+
+### Curva VRAM e velocità (`Ollama 0.40.26`, `think: false`)
+
+| Contesto | VRAM | Processor | Velocità | Nota |
+| :---: | :---: | :---: | :---: | :--- |
+| `4096` | `5.6 GB` | `100% GPU` | `~46.2 tok/s` | Rapido ma stretto |
+| **`8192`** | **`5.6 GB`** | **`100% GPU`** | **`~44.4–45.5 tok/s`** | **Sweet spot quotidiano** |
+| `12288` | `6.4 GB` | `13%/87% CPU/GPU` | `~36.4 tok/s` | Evita: costa come 16k |
+| `16384` | `6.5 GB` | `13%/87% CPU/GPU` | `~36.3 tok/s` | Solo dump JS/OpenAPI |
+
+> [!TIP]
+> Il collo di bottiglia non è la GPU ma il `thinking` acceso di default:
+> nel test reale su 3 richieste HTTP (`think: true`, `~3.333 tok`),
+> **~54 s** erano solo ragionamento e **~38 s** la risposta vera.
+> Spegnilo per hint e triage rapido.
 
 <details>
-<summary><b>Parametri avanzati Open WebUI & chunking RAG</b></summary>
+<summary><b>Apri: tabella dei 7 preset Open WebUI (4 locali + 3 cloud)</b></summary>
 
-* **Comuni a tutti i profili:** `num_predict: 4096` · `top_p: 0.8` · `top_k: 20` · `repeat_last_n: 64` · `repeat_penalty: 1.05` · `Tag di ragionamento: Predefinito`.
-* **Nota su `presence_penalty` in `vdp-bizlogic`:** `1.5` è il default Qwen 3.5 ed evita loop nel *thinking*, ma se lo vuoi più rapido o più rigido sui nomi esatti di campi/endpoint scendi a `0.2–0.5`.
-* **Knowledge base `vdp-core`:** chunk size `750–900` · overlap `100–150` · top-k `4–6`.
-* **Quando usi `vdp-jsrecon`:** se ti serve il dizionario segnali, richiamalo al volo in chat con `#` invece di collegare sempre `vdp-core`.
+| Preset | Base | Ctx / Max | Temp / Pres | RAG | Web |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| `tutor-8k` | `tutor:latest` | `8192` | `0.2 / 0` | — | OFF |
+| `vdp-jsrecon` | `qwen3.5:9b` | `16384` | `0.2 / 0` | — | OFF |
+| `vdp-bizlogic` | `qwen3.5:9b` | `8192` | `0.2 / 0` | `vdp-core` | OFF |
+| `vdp-reporter` | `qwen3.5:9b` | `8192` | `0.2 / 0` | `vdp-core` | OFF |
+| `tutor-cloud` | `z-ai/glm-5.4` | `4096` | `0.2 / 0` | — | OFF |
+| `git-assistant` | `z-ai/glm-5.4` | `4096` | `0.15 / 0` | — | OFF |
+| `ia-locale` | `z-ai/glm-5.4` | `4096` | `0.2 / 0` | — | OFF |
+
+- `presence_penalty: 0` ovunque (il vecchio `1.5` penalizzava ID/CWE).
+- `num_predict: 4096` sempre intero (`int`), mai stringa `"4096"`.
+- Zero chiavi solo-Ollama (`num_ctx`, `top_k`, `repeat_last_n`) sul cloud.
+- Nascondi i modelli base dalla tendina **senza eliminarli**.
 
 </details>
 
 ---
 
-## Setup rapido
+## 3 · OpenRouter e audit costi
 
-### 1. Clona il repo (WSL)
+- **URL:** `https://openrouter.ai/api/v1` *(testo puro, mai link Markdown)*
+- **Auth:** `Bearer` con API key dedicata + tetto mensile (`$10 / month`)
+- **Privacy:** ZDR `All models` ON · prompt logging OFF · Provisional bloccati
+- **Sicurezza:** `Inoltra i cookie: OFF` · `web/image/video: OFF` ovunque
 
-```bash
-git clone https://github.com/piacentilorenzo000-pixel/bug-bounty-ai-toolkit.git
-cd bug-bounty-ai-toolkit
-```
+### Snapshot prime 5 chiamate (`2026-12-27`)
 
-### 2. Tieni Ollama al 100% su GPU da 8 GB (Windows PowerShell)
+| Metrica | Valore osservato |
+| :--- | :--- |
+| Modello / Provider | `z-ai/glm-5.4` · `Modal` |
+| Token / Spesa | `26.5K` (`~19.7K` in / `~6.7K` out) · **`$0.06`** |
+| Speed / TTFT | `~187–398 tok/s` · `~0.31–0.81 s` |
+| Cache hit / Blended | `0.0%` · `$2.16 / 1M` |
+| Input per richiesta | **`3,272–4,879 tok`** *(gonfiato, vedi sotto)* |
 
-Senza queste due variabili, `qwen3.5:9b` con contesto `8192` tende a sbordare in RAM/CPU.
-
-```powershell
-[Environment]::SetEnvironmentVariable("OLLAMA_FLASH_ATTENTION", "1", "User")
-[Environment]::SetEnvironmentVariable("OLLAMA_KV_CACHE_TYPE", "q8_0", "User")
-```
-
-Chiudi completamente Ollama dalla tray bar (*Quit*), riaprilo dal menu Start e scarica il modello:
-
-```powershell
-ollama pull qwen3.5:9b
-```
-
-### 3. Configura Open WebUI
-
-1. Crea una Knowledge Base chiamata **`vdp-core`** e carica i 6 file `.md` dentro `core/`.
-2. In **Workspace → Modelli**, crea `vdp-jsrecon`, `vdp-bizlogic` e `vdp-reporter` usando **`qwen3.5:9b`**, i file dentro `prompts/` e i parametri della tabella sopra.
-3. Disattiva tutti gli **Strumenti integrati** (soprattutto *Memoria*).
-4. Controlla da una PowerShell con `ollama ps` che la colonna `PROCESSOR` segni **`100% GPU`**.
-
-### 4. Flusso di lavoro tipico
-
-```bash
-# 1) Isola lo spazio del target (gitignored in automatico)
-cp -r targets/_template targets/<nome-programma>
-
-# 2) Opzionale: pre-filtra un bundle JS grosso in WSL
-python3 scripts/recon_filter.py /percorso/bundle.js --max-per-cat 25
-```
-
-1. Incolla gli estratti in **`vdp-jsrecon`** → prendi il blocco *Handoff*.
-2. Passalo in **`vdp-bizlogic`** con le richieste HTTP reali → scegli le 1–2 ipotesi più sensate.
-3. Verifica a mano in **Burp Repeater** (account propri, azioni non distruttive, conferma persistenza via `GET`).
-4. Passa solo prove vere a **`vdp-reporter`** per controllare se reggono il triage prima di scrivere.
+> [!WARNING]
+> **La lezione più costosa:** incollare `ollama show --modelfile` dentro
+> `tutor-cloud` trascinava nel prompt `FROM sha256-...`, `TEMPLATE` e
+> **l'intera licenza Apache 2.0** (~10k+ caratteri = ~2.000–2.500+ token
+> sprecati a ogni messaggio). Estrai sempre solo `ollama show --system`.
 
 ---
 
-## Benchmark reale (RTX 4060 · 8 GB VRAM)
+## 4 · Skill Gemini per risparmiare
 
-Testato con **`qwen3.5:9b`** e `vdp-bizlogic` (`num_ctx: 8192`, 32 GB RAM, Windows + Open WebUI locale):
+Istruzioni persistenti modulari attivate da parole chiave corte, così non
+si ripetono hardware, percorsi e convenzioni a ogni nuova chat:
 
-| Configurazione | Processor (`ollama ps`) | Prefill | Generazione | Tempo test (3 richieste HTTP) |
-| :--- | :---: | :---: | :---: | :---: |
-| Default Ollama | `13% CPU / 87% GPU` | — | *rallentata da spill RAM* | ~60s+ già su prompt brevi |
-| **Flash Attention + KV `q8_0`** | **`100% GPU`** | **`~8.736 tok/s`** *(2.931 tok in 0,335s)* | **`36,1 tok/s`** | **~92s** *(3.333 tok: ~54s thinking + ~38s risposta)* |
-
-> [!TIP]
-> Il collo di bottiglia dopo l'ottimizzazione non è più la GPU: è quanto a lungo `qwen3.5:9b` si mette a ragionare (*thinking*). Su `36 tok/s`, se abbassi i token pensati o `presence_penalty` le risposte scendono subito verso i 25–35 secondi.
-
----
-
-## Onestamente: dove sbaglia
-
-Preferisco scriverlo chiaramente invece di fare finta che sia perfetto. Nel test sintetico SaaS multi-tenant (checkout + finalize + copilot RAG + chiave pubblica `pk_live_`):
-
-* **Cosa ha azzeccato:** schema pulito, zero ID di `vdp-core` inventati, ha riconosciuto `discount_pct`, `/finalize` con `status: "approved"`, `org_a` nel path, `document_ids`/`model` e ha correttamente scartato `pk_live_` come chiave pubblica.
-* **Cosa si è perso:** la possibile race condition (`C3`) su `credits_added` senza `Idempotency-Key`, i campi `unit_price`/`currency`, e ha valutato un potenziale cross-tenant BOLA come *Medio* quando su un SaaS B2B è quasi sempre più serio.
-* **Attrito RAG:** l'embedding leggero di default (`all-MiniLM-L6-v2`) fatica un po' quando mescoli domande in italiano e keyword inglesi; se vedi zero citazioni, richiama `#vdp-core` a mano.
-* **Regola d'oro:** un `200 OK` non dimostra niente. Finché non verifichi la persistenza e i ruoli a mano in Burp, resta tutto un'ipotesi.
+| Trigger / Skill | Cosa gestisce | Cosa risparmia |
+| :--- | :--- | :--- |
+| **`IA LOCALE` / `IA VDP`** | RTX 4060, OpenRouter, patch JSON, Logs | Zero recap da zero |
+| **`assistente-git`** | WSL, README IT/EN, script idempotenti | Zero path o badge rotti |
+| **`BURP` tutor** | Hint graduati, HTTP, debrief post-lab | Meno turni vaghi |
 
 <details>
-<summary><b>Troubleshooting rapido</b></summary>
+<summary><b>Apri: 4 regole per risparmiare token davvero</b></summary>
 
-* **`ollama ps` mostra ancora `% CPU`:** chiudi browser/app Electron pesanti oppure prova `OLLAMA_KV_CACHE_TYPE=q4_0` o abbassa `vdp-jsrecon` da `16384` a `12288` / `8192`.
-* **Risposte lente anche a caldo:** guarda l'icona `(i)` sotto il messaggio in Open WebUI. Se `response_token/s` è ok (~35 tok/s) ma ci mette tanto, sono solo tanti token di *thinking*.
-* **Non compaiono citazioni RAG:** controlla che `vdp-core` sia collegata al profilo (`vdp-bizlogic` / `vdp-reporter`) e che `Citazioni` sia attivo nelle funzionalità del modello.
+1. **Separa baseline e workflow:** cambi modello modificando poche righe.
+2. **Registro `Gotchas`:** ogni bug risolto diventa una regola fissa.
+3. **Patch JSON via Python:** parti sempre da `models-export-*.json`.
+4. **Prompt magri:** niente YAML frontmatter, licenze o dump nei prompt.
+
+</details>
+
+---
+
+## 5 · `OpenWebUI.exe` nativo
+
+Wrapper desktop **C# (.NET Framework 4.x)** per aprire Open WebUI come
+app pulita al posto di tenere schede browser sparse:
+- Singola istanza + icona barra dedicata (`Mutex` + `AppUserModelID`).
+- Barra titolo DWM scura + `--force-dark-mode`.
+- Probe diretti `127.0.0.1` e `::1` al posto di `localhost` (no lag IPv6).
+- Filtro `IsMainAppWindow` (ignora popup/menu contestuali, zero flicker).
+- Porte isolate: WebUI `:3000` · Ollama `:11434` · Burp `:8080`.
+
+---
+
+## 6 · Errori trovati e limiti
+
+<details>
+<summary><b>Apri: bug di configurazione risolti in questi giorni</b></summary>
+
+| Errore | Causa | Fix applicato |
+| :--- | :--- | :--- |
+| Input cloud >3K tok | Dump Modelfile + Apache 2.0 | Solo blocco `SYSTEM` |
+| `presence_penalty: 1.5` | Penalizza nomi/CWE identici | Impostato a `0` |
+| `"4096"` stringa `tutor-8k` | Cast errato export/PS | Convertito `int` in Python |
+| Web/Img/Vid ON di default | Preset nuovi ereditano `true` | Script verifica `false` |
+| `localhost` lento in .NET | Timeout fallback IPv6 | Probe `127.0.0.1` / `::1` |
+
+</details>
+
+<details>
+<summary><b>Apri: onestamente dove il modello locale sbaglia ancora</b></summary>
+
+- **Test SaaS sintetico** (checkout + finalize + copilot RAG + `pk_live_`):
+  ha azzeccato `discount_pct`, `/finalize` (`status: "approved"`),
+  `org_a`, `document_ids / model` e scartato `pk_live_`, ma ha perso la
+  race (`C3`) su `credits_added` senza `Idempotency-Key`, i campi
+  `unit_price / currency`, e ha sottostimato un cross-tenant BOLA come
+  *Medio*.
+- **Attrito RAG IT/EN:** `all-MiniLM-L6-v2` fatica mescolando italiano e
+  keyword inglesi; se mancano citazioni, richiama `#vdp-core` a mano.
+- **Regola d'oro:** un `200 OK` non dimostra nulla finché non lo verifichi
+  in Burp Repeater.
+
+</details>
+
+<details>
+<summary><b>Apri: comandi rapidi (setup e pre-filtro JS)</b></summary>
+
+```bash
+# Clona (dopo la rinomina su GitHub)
+git clone [https://github.com/piacentilorenzo000-pixel/ai-optimization-lab.git](https://github.com/piacentilorenzo000-pixel/ai-optimization-lab.git)
+cd ai-optimization-lab
+
+# Isola un target di studio (gitignored in automatico)
+cp -r targets/_template targets/<nome-programma>
+
+# Pre-filtra un bundle JS pesante prima di passarlo a vdp-jsrecon
+python3 scripts/recon_filter.py /percorso/bundle.js --max-per-cat 25
+```
 
 </details>
 
@@ -162,7 +322,7 @@ Preferisco scriverlo chiaramente invece di fare finta che sia perfetto. Nel test
 
 <div align="center">
 
-Progetto personale di studio — costruito e mantenuto in locale su hardware consumer.  
-**Licenza:** [MIT](LICENSE)
+Progetto personale di apprendimento continuo — hardware consumer,
+zero fumo e numeri reali. · **Licenza: [MIT](LICENSE)**
 
 </div>

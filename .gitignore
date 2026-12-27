@@ -23,3 +23,9 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# Open WebUI exports, logs & profile
+models-export-*.json
+*-ready.json
+browser-profile/
+openwebui-*.log
