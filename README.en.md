@@ -1,9 +1,11 @@
 <div align="center">
 
+<p>
 <picture>
   <source media="(max-width: 640px)" srcset="assets/banner-phone.en.svg">
   <img src="assets/banner.en.svg" width="100%" alt="Learning to Leverage &amp; Optimize AI">
 </picture>
+</p>
 
 **Hands-on experiments with local and cloud AI:
 GPU tuning, Open WebUI, OpenRouter costs and Gemini skills.**
