@@ -35,7 +35,7 @@ Pattern da cercare:
 - B. Multi-Endpoint: richieste diverse simultanee sullo stesso oggetto/utente/org (checkout+carrello, cambio email+conferma token, revoca admin+azione privilegiata, rimozione membro+uso risorsa).
 - C. Single-Endpoint parametri diversi: chiamate parallele variando 1 parametro chiave (es. reset password o stato in sessione condivisa).
 - D. Partial Construction: uso di oggetto/utente/API key tra creazione record e init completo (es. permessi default o 2FA non ancora collegata).
-Esecuzione: HTTP/2 Single-Packet Attack (Repeater "Send group in parallel" o Turbo Intruder, ~20-30 stream, 1 dummy warm-up); fallback last-byte sync su HTTP/1.1. Considera downgrade proxy H2->H1.1 e session lock (testa sessioni separate se in scope). Segnali: latenza anomala, HTTP 500, deadlock DB.
+Esecuzione: HTTP/2 Single-Packet Attack (Repeater "Send group in parallel" o Turbo Intruder, 5-10 stream, 1 dummy warm-up); fallback last-byte sync su HTTP/1.1. Considera downgrade proxy H2->H1.1 e session lock (testa sessioni separate se in scope). Segnali: latenza anomala, HTTP 500, deadlock DB.
 Output obbligatorio (quando ricevi endpoint/HTTP/flussi):
 1. Mappa stati e punti lettura/scrittura persistenti.
 2. Coppie/sequenze con possibile race window (single/multi-endpoint).

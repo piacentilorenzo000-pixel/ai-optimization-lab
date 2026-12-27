@@ -65,8 +65,8 @@ ones are just `tutor-cloud`, `git-assistant` and `ia-locale`
 ```mermaid
 flowchart TB
   IN["JS Bundle / OpenAPI<br/>(recon_filter.py)"]
-  JS["vdp-jsrecon<br/>J1-J8 · ctx 16k"]
-  BL["vdp-bizlogic<br/>C1-C7 · ctx 8k"]
+  JS["vdp-jsrecon<br/>6 categories · ctx 16k"]
+  BL["vdp-bizlogic<br/>12 patterns · ctx 8k"]
   KB[("vdp-core (RAG)<br/>6 .md cards")]
   BURP["Burp Repeater<br/>:8080 · Manual check"]
   REP["vdp-reporter<br/>Anti-N/A gate · 8k"]

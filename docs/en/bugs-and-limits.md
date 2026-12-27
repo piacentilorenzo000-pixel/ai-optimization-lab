@@ -20,7 +20,7 @@
 
 - **Synthetic SaaS test** (checkout + finalize + RAG copilot + `pk_live_`):
   caught `discount_pct`, `/finalize` (`status: "approved"`), `org_a`,
-  `document_ids / model` and filtered `pk_live_`, but missed the `C3` race
+  `document_ids / model` and filtered `pk_live_`, but missed the `CWE-362` race
   on `credits_added` without `Idempotency-Key`, `unit_price / currency`,
   and underrated cross-tenant BOLA as *Medium*.
 - **RAG IT/EN friction:** `all-MiniLM-L6-v2` struggles with mixed-language

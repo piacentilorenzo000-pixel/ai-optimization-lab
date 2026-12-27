@@ -21,7 +21,7 @@
 - **Test SaaS sintetico** (checkout + finalize + copilot RAG + `pk_live_`):
   ha azzeccato `discount_pct`, `/finalize` (`status: "approved"`),
   `org_a`, `document_ids / model` e scartato `pk_live_`, ma ha perso la
-  race (`C3`) su `credits_added` senza `Idempotency-Key`, i campi
+  race (`CWE-362`) su `credits_added` senza `Idempotency-Key`, i campi
   `unit_price / currency`, e ha sottostimato un cross-tenant BOLA come
   *Medio*.
 - **Attrito RAG IT/EN:** `all-MiniLM-L6-v2` fatica mescolando italiano e
