@@ -235,6 +235,27 @@ ollama pull qwen3.5:9b
 
 ---
 
+
+<!-- post-cleanup-openrouter-2026-12-27 -->
+### Prima e dopo la pulizia del prompt (2026-12-27)
+
+Avevo per sbaglio incollato l'output intero di `ollama show --modelfile` (con tutta la licenza Apache 2.0) nel system prompt di `tutor-cloud`. Le prime 5 chiamate nei log di OpenRouter sono tutte pre-fix; l'ultima (19:28) è la prima dopo averlo ripulito, usando sempre lo stesso modello (`GLM 5.4` su `Modal`, chiave `openwebui-TUTOR`).
+
+| Confronto | Prima (5 req: 05:33-05:34, 18:24-18:25) | Dopo (1 req: 19:28) | Cosa cambia |
+| --- | --- | --- | --- |
+| Input / richiesta | 3.272-4.879 tok (media 3.946) | **819 tok** | **-79,2% (4,8x meno)** |
+| Costo medio / chiamata | **$0.01148** ($0.05739 tot.) | **$0.00284** ($0.0028362) | **-75,3% (4,0x meno)** |
+| Risposta simile (05:34 vs 19:28) | 4.879 in / 438 out -> **$0.00876** | 819 in / 384 out -> **$0.00284** | **-83,2% in / -67,6% costo (3,1x meno)** |
+| Risposta corta (05:33 vs 19:28) | 3.326 in / 96 out -> **$0.00508** | 819 in / 384 out -> **$0.00284** | **4x meno output ma 1,8x piu cara** |
+| Chiamate con $10/mese | ~871 (media) / ~1.142 (05:34) | **~3.526** | **3,1x-4,0x in piu** |
+| Velocita / TTFT / Finish | 187.1-397.5 tok/s / 0.31-0.81 s / 5x `stop` | 243.3 tok/s / 0.33 s / `stop` | Stabili su `Modal` |
+
+La cosa assurda è proprio la riga delle 05:33: ha scritto solo 96 token (quattro volte meno del test delle 19:28), eppure è costata quasi il doppio perché **il 91,7% della spesa era solo input inutile**. Sulle 5 chiamate pre-fix si sono bruciati `15.635` token di input in più (~$0.02189, cioè il **38,2%** dell'intera bolletta pre-fix).
+
+Per correttezza: nelle chiamate delle 18:24 (3.360 out, $0.0211) e 18:25 (2.042 out, $0.0143) ha inciso molto anche l'output lungo; tenendo fissi quei due output e tagliando solo l'input a 819 tok sarebbero scese da ~$0.02107 a ~$0.01593 (-24,4%) e da ~$0.01425 a ~$0.01013 (-28,9%).
+
+*Totale cumulativo 24h (tutte e 6 le chiamate): 20.549 in / 7.131 out (27.680 tok), ~$0.06023 ($0.06015 a tariffa esatta `Modal`: $1.40/1M input, $4.40/1M output, 0 cached tokens). Nel test delle 19:28, 122 dei 384 token di output sono `reasoning_tokens`.*
+
 ## 4 · Skill Gemini per risparmiare
 
 Istruzioni persistenti modulari attivate da parole chiave corte, così non
