@@ -1,6 +1,9 @@
 <div align="center">
 
-# Imparare a sfruttare e ottimizzare l'IA
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/banner-phone.svg">
+  <img src="assets/banner.svg" width="100%" alt="Imparare a sfruttare e ottimizzare l'IA">
+</picture>
 
 **Prove pratiche con AI locale e cloud:
 tuning GPU, Open WebUI, costi su OpenRouter e skill Gemini.**
