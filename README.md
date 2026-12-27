@@ -8,32 +8,32 @@ tuning GPU, Open WebUI, costi su OpenRouter e skill Gemini.**
 <p align="center">
   <a href="https://ollama.com"><img src="assets/badges/ollama.svg" height="28" alt="OLLAMA | QWEN3.5:9B"></a>
   &nbsp;
-  <a href="#stack-locale-qwen-su-rtx-4060"><img src="assets/badges/vram.svg" height="28" alt="RTX 4060 | 8GB · 100% GPU"></a>
+  <a href="#-stack-locale-qwen-su-rtx-4060"><img src="assets/badges/vram.svg" height="28" alt="RTX 4060 | 8GB · 100% GPU"></a>
   &nbsp;
-  <a href="#openrouter-e-audit-costi"><img src="assets/badges/openrouter.svg" height="28" alt="CLOUD | ZDR + CAP $10"></a>
+  <a href="#-openrouter-e-audit-costi"><img src="assets/badges/openrouter.svg" height="28" alt="CLOUD | ZDR + CAP $10"></a>
   &nbsp;
-  <a href="#skill-gemini-per-risparmiare"><img src="assets/badges/skills.svg" height="28" alt="GEMINI | SKILLS"></a>
+  <a href="#-skill-gemini-per-risparmiare"><img src="assets/badges/skills.svg" height="28" alt="GEMINI | SKILLS"></a>
   &nbsp;
   <a href="LICENSE"><img src="assets/badges/license.svg" height="28" alt="LICENSE | MIT"></a>
 </p>
 
 **Italiano** · [English](README.en.md)
 
-[Contenuto](#cosa-cè-qui-e-perché) ·
-[Comandi](#comandi-rapidi) ·
-[Mappa](#mappa-dellecosistema) ·
-[Pipeline VDP](#pipeline-bug-bounty) ·
-[Locale](#stack-locale-qwen-su-rtx-4060) ·
-[OpenRouter](#openrouter-e-audit-costi) ·
-[Skills](#skill-gemini-per-risparmiare) ·
-[Launcher](#launcher-nativo-openwebuiexe) ·
-[Errori](#errori-trovati-e-limiti)
+[Contenuto](#-cosa-cè-qui-e-perché) ·
+[Comandi](#-comandi-rapidi) ·
+[Mappa](#-mappa-dellecosistema) ·
+[Pipeline VDP](#-pipeline-bug-bounty) ·
+[Locale](#-stack-locale-qwen-su-rtx-4060) ·
+[OpenRouter](#-openrouter-e-audit-costi) ·
+[Skills](#-skill-gemini-per-risparmiare) ·
+[Launcher](#-launcher-nativo-openwebuiexe) ·
+[Errori](#-errori-trovati-e-limiti)
 
 </div>
 
 ---
 
-## Cosa c'è qui (e perché)
+## 📦 Cosa c'è qui (e perché)
 
 È partito come pipeline Bug Bounty locale. Ora raccoglie anche il lavoro
 fatto per capire dove finiscono VRAM, token e soldi e per tenere uno stack
@@ -62,7 +62,7 @@ write-up IT/EN dei laboratori PortSwigger Web Security Academy
 | [`report-template.md`](core/report-template.md) | Template per i report VDP |
 | [`pre-submit-checklist.md`](core/pre-submit-checklist.md) | Checklist prima dell'invio |
 
-## Comandi rapidi
+## ⚡ Comandi rapidi
 
 ```bash
 # Clona
@@ -76,7 +76,7 @@ cp -r targets/_template targets/<nome-programma>
 python3 scripts/recon_filter.py /percorso/bundle.js --max-per-cat 25
 ```
 
-## Mappa dell'ecosistema
+## 🧭 Mappa dell'ecosistema
 
 ```mermaid
 flowchart TB
@@ -145,7 +145,7 @@ flowchart TB
 `Viola` Cloud OpenRouter ·
 `Ciano` Skill e script
 
-## Pipeline Bug Bounty
+## 🔄 Pipeline Bug Bounty
 
 Flusso colorato `JS → BizLogic → Burp → Report`.
 **Regola d'oro:** l'AI non conferma mai una falla; il blocco rosso è
@@ -186,7 +186,7 @@ flowchart TB
   class OUT done
 ```
 
-## Stack locale: Qwen su RTX 4060
+## 💻 Stack locale: Qwen su RTX 4060
 
 Variabili **permanenti su Windows** (PowerShell) per tenere `qwen3.5:9b`
 (`Q4_K_M`, `6.6 GB`) al 100% su GPU con contesto `8192`:
@@ -233,7 +233,7 @@ ollama pull qwen3.5:9b
 
 </details>
 
-## OpenRouter e audit costi
+## 💰 OpenRouter e audit costi
 
 - **URL:** `https://openrouter.ai/api/v1` *(testo puro, mai link Markdown)*
 - **Auth:** `Bearer` con API key dedicata + tetto mensile (`$10 / month`)
@@ -281,7 +281,7 @@ Avevo per sbaglio incollato tutto l'output di `ollama show --modelfile` (licenza
 
 </details>
 
-## Skill Gemini per risparmiare
+## 🧩 Skill Gemini per risparmiare
 
 Istruzioni persistenti modulari attivate da parole chiave corte, così non
 si ripetono hardware, percorsi e convenzioni a ogni nuova chat:
@@ -302,7 +302,7 @@ si ripetono hardware, percorsi e convenzioni a ogni nuova chat:
 
 </details>
 
-## Launcher nativo `OpenWebUI.exe`
+## 🚀 Launcher nativo `OpenWebUI.exe`
 
 Wrapper desktop **C# (.NET Framework 4.x)** per aprire Open WebUI come
 app pulita al posto di tenere schede browser sparse:
@@ -312,7 +312,7 @@ app pulita al posto di tenere schede browser sparse:
 - Filtro `IsMainAppWindow` (ignora popup/menu contestuali, zero flicker).
 - Porte isolate: WebUI `:3000` · Ollama `:11434` · Burp `:8080`.
 
-## Errori trovati e limiti
+## 🐞 Errori trovati e limiti
 
 <details>
 <summary><b>Apri: bug di configurazione risolti in questi giorni</b></summary>

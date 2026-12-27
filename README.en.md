@@ -8,32 +8,32 @@ GPU tuning, Open WebUI, OpenRouter costs and Gemini skills.**
 <p align="center">
   <a href="https://ollama.com"><img src="assets/badges/ollama.svg" height="28" alt="OLLAMA | QWEN3.5:9B"></a>
   &nbsp;
-  <a href="#local-stack-qwen-on-rtx-4060"><img src="assets/badges/vram.svg" height="28" alt="RTX 4060 | 8GB · 100% GPU"></a>
+  <a href="#-local-stack-qwen-on-rtx-4060"><img src="assets/badges/vram.svg" height="28" alt="RTX 4060 | 8GB · 100% GPU"></a>
   &nbsp;
-  <a href="#openrouter-and-cost-audit"><img src="assets/badges/openrouter.svg" height="28" alt="CLOUD | ZDR + CAP $10"></a>
+  <a href="#-openrouter-and-cost-audit"><img src="assets/badges/openrouter.svg" height="28" alt="CLOUD | ZDR + CAP $10"></a>
   &nbsp;
-  <a href="#gemini-skills-for-token-savings"><img src="assets/badges/skills.svg" height="28" alt="GEMINI | SKILLS"></a>
+  <a href="#-gemini-skills-for-token-savings"><img src="assets/badges/skills.svg" height="28" alt="GEMINI | SKILLS"></a>
   &nbsp;
   <a href="LICENSE"><img src="assets/badges/license.svg" height="28" alt="LICENSE | MIT"></a>
 </p>
 
 [Italiano](README.md) · **English**
 
-[Contents](#whats-here-and-why) ·
-[Commands](#quick-commands) ·
-[Map](#ecosystem-map) ·
-[VDP Pipeline](#bug-bounty-pipeline) ·
-[Local](#local-stack-qwen-on-rtx-4060) ·
-[OpenRouter](#openrouter-and-cost-audit) ·
-[Skills](#gemini-skills-for-token-savings) ·
-[Launcher](#native-openwebuiexe-launcher) ·
-[Lessons](#bugs-caught-and-limits)
+[Contents](#-whats-here-and-why) ·
+[Commands](#-quick-commands) ·
+[Map](#-ecosystem-map) ·
+[VDP Pipeline](#-bug-bounty-pipeline) ·
+[Local](#-local-stack-qwen-on-rtx-4060) ·
+[OpenRouter](#-openrouter-and-cost-audit) ·
+[Skills](#-gemini-skills-for-token-savings) ·
+[Launcher](#-native-openwebuiexe-launcher) ·
+[Lessons](#-bugs-caught-and-limits)
 
 </div>
 
 ---
 
-## What's here (and why)
+## 📦 What's here (and why)
 
 It started as a local bug bounty pipeline. It now also collects the work
 done to find out where VRAM, tokens and money go, and to keep a tidy,
@@ -62,7 +62,7 @@ IT/EN write-ups of PortSwigger Web Security Academy labs
 | [`report-template.md`](core/report-template.md) | VDP report template |
 | [`pre-submit-checklist.md`](core/pre-submit-checklist.md) | Pre-submission checklist |
 
-## Quick commands
+## ⚡ Quick commands
 
 ```bash
 # Clone
@@ -76,7 +76,7 @@ cp -r targets/_template targets/<program-name>
 python3 scripts/recon_filter.py /path/to/bundle.js --max-per-cat 25
 ```
 
-## Ecosystem Map
+## 🧭 Ecosystem Map
 
 ```mermaid
 flowchart TB
@@ -142,7 +142,7 @@ flowchart TB
 `Sky` UI · `Emerald` Local GPU · `Amber` RAG `vdp-core` ·
 `Violet` OpenRouter Cloud · `Cyan` Skills & scripts
 
-## Bug Bounty Pipeline
+## 🔄 Bug Bounty Pipeline
 
 ```mermaid
 flowchart TB
@@ -179,7 +179,7 @@ flowchart TB
   class OUT done
 ```
 
-## Local stack: Qwen on RTX 4060
+## 💻 Local stack: Qwen on RTX 4060
 
 Persistent **Windows** variables (PowerShell) to keep `qwen3.5:9b`
 (`Q4_K_M`, `6.6 GB`) 100% on the GPU with an `8192` context:
@@ -226,7 +226,7 @@ ollama pull qwen3.5:9b
 
 </details>
 
-## OpenRouter and cost audit
+## 💰 OpenRouter and cost audit
 
 - **URL:** `https://openrouter.ai/api/v1` *(plain text, never a Markdown link)*
 - **Auth:** dedicated `Bearer` API key with a monthly cap (`$10 / month`)
@@ -274,7 +274,7 @@ I accidentally pasted the full output of `ollama show --modelfile` (Apache 2.0 l
 
 </details>
 
-## Gemini skills for token savings
+## 🧩 Gemini skills for token savings
 
 Persistent, modular instructions activated by short keywords, so hardware,
 paths and conventions are not repeated in every new chat:
@@ -295,7 +295,7 @@ paths and conventions are not repeated in every new chat:
 
 </details>
 
-## Native `OpenWebUI.exe` launcher
+## 🚀 Native `OpenWebUI.exe` launcher
 
 **C# (.NET Framework 4.x)** desktop wrapper that opens Open WebUI as a clean
 app instead of scattered browser tabs:
@@ -305,7 +305,7 @@ app instead of scattered browser tabs:
 - `IsMainAppWindow` filter (ignores popups and context menus, no flicker).
 - Isolated ports: WebUI `:3000` · Ollama `:11434` · Burp `:8080`.
 
-## Bugs caught and limits
+## 🐞 Bugs caught and limits
 
 <details>
 <summary><b>Open: real issues fixed so far</b></summary>
