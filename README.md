@@ -10,6 +10,8 @@
 **Prove pratiche con AI locale e cloud:
 tuning GPU, Open WebUI, costi su OpenRouter e skill Gemini.**
 
+_Ideato, scritto e promptato da me. Mappato con Claude Code._
+
 <p align="center">
   <a href="https://ollama.com"><img src="assets/badges/ollama.svg" height="28" alt="OLLAMA | QWEN3.5:9B"></a>
   &nbsp;
@@ -64,40 +66,7 @@ sempre la verifica manuale.
 ci sono soltanto `tutor-cloud`, `git-assistant` e `ia-locale`
 ([tabella dei preset](docs/stack-locale.md)).
 
-```mermaid
-flowchart TB
-  IN["Bundle JS / OpenAPI<br/>(recon_filter.py)"]
-  JS["vdp-jsrecon<br/>6 categorie · ctx 16k"]
-  BL["vdp-bizlogic<br/>12 pattern · ctx 8k"]
-  KB[("vdp-core (RAG)<br/>6 schede .md")]
-  BURP["Burp Repeater<br/>:8080 · Verifica manuale"]
-  REP["vdp-reporter<br/>Gate anti-N/A · ctx 8k"]
-  OUT["Report validato<br/>CVSS 3.1 vs 4.0"]
-
-  IN --> JS
-  JS -->|"Handoff compatto"| BL
-  KB -.->|"pattern BL/AI"| BL
-  BL -->|"1-2 ipotesi"| BURP
-  BURP -->|"Prove osservate"| REP
-  KB -.->|"TRI · template"| REP
-  REP --> OUT
-
-  classDef inp fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#f0f9ff
-  classDef recon fill:#164e63,stroke:#22d3ee,stroke-width:2px,color:#ecfeff
-  classDef logic fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#ecfdf5
-  classDef rag fill:#451a03,stroke:#fbbf24,stroke-width:2px,color:#fffbeb
-  classDef burp fill:#4c0519,stroke:#fb7185,stroke-width:2px,color:#fff1f2
-  classDef rep fill:#2e1065,stroke:#c084fc,stroke-width:2px,color:#faf5ff
-  classDef done fill:#14532d,stroke:#86efac,stroke-width:2px,color:#f0fdf4
-
-  class IN inp
-  class JS recon
-  class BL logic
-  class KB rag
-  class BURP burp
-  class REP rep
-  class OUT done
-```
+<p align="center"><img src="assets/maps/pipeline.svg" width="400" alt="Pipeline: bundle JS, vdp-jsrecon, vdp-bizlogic, Burp Repeater, vdp-reporter, report validato"></p>
 
 ## Cosa c'è qui (e perché)
 
