@@ -1,17 +1,17 @@
-# 🐞 Bugs caught and limits
+# Bugs caught and limits
 
 [Italiano](../errori-e-limiti.md) · **English** · [Back to the README](../../README.en.md)
 
 <details>
 <summary><b>Open: real issues fixed so far</b></summary>
 
-| Issue | Root cause | Fix |
-| :--- | :--- | :--- |
-| Cloud input >3K tok | Modelfile + Apache 2.0 bloat | Keep `SYSTEM` block only |
-| `presence_penalty: 1.5` | Penalizes exact IDs / CWEs | Set to `0` everywhere |
-| `"4096"` string `num_predict` | PS/export type mismatch | Cast to `int` in Python |
-| Web/Img/Vid ON on new presets | UI defaults to `true` | Enforce `false` via script |
-| Slow `.NET` `localhost` check | IPv6 fallback timeout | Probe `127.0.0.1` & `::1` |
+| Issue | Root cause |
+| :--- | :--- |
+| Cloud input >3K tok | Modelfile + Apache 2.0 bloat<br>**Fix:** Keep `SYSTEM` block only |
+| `presence_penalty: 1.5` | Penalizes exact IDs / CWEs<br>**Fix:** Set to `0` everywhere |
+| `"4096"` string `num_predict` | PS/export type mismatch<br>**Fix:** Cast to `int` in Python |
+| Web/Img/Vid ON on new presets | UI defaults to `true`<br>**Fix:** Enforce `false` via script |
+| Slow `.NET` `localhost` check | IPv6 fallback timeout<br>**Fix:** Probe `127.0.0.1` & `::1` |
 
 </details>
 

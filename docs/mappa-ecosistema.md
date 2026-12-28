@@ -1,8 +1,9 @@
-# 🧭 Mappa dell'ecosistema
+# Mappa dell'ecosistema
 
 **Italiano** · [English](en/ecosystem-map.md) · [Torna al README](../README.md)
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 220, "rankSpacing": 32, "nodeSpacing": 16, "padding": 8, "subGraphTitleMargin": {"top": 6, "bottom": 14}}, "themeVariables": {"fontSize": "18px"}}}%%
 flowchart TB
   subgraph UI["1 · Desktop e Open WebUI"]
     direction LR
@@ -43,6 +44,13 @@ flowchart TB
   OWUI --> OR
   PY -.->|"import pulito"| OWUI
   S1 -.->|"audit & regole"| OR
+
+  %% invisible links: stack the blocks vertically
+  S2 ~~~ S3
+  PC ~~~ KB
+  PC ~~~ OLL
+  PY ~~~ WIN
+  S3 ~~~ WIN
 
   classDef ui fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#f0f9ff
   classDef loc fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#ecfdf5

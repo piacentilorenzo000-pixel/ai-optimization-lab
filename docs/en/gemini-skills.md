@@ -1,4 +1,4 @@
-# 🧩 Gemini skills for token savings
+# Gemini skills for token savings
 
 [Italiano](../skill-gemini.md) · **English** · [Back to the README](../../README.en.md)
 

@@ -1,4 +1,4 @@
-# 💰 OpenRouter and cost audit
+# OpenRouter and cost audit
 
 [Italiano](../openrouter-costi.md) · **English** · [Back to the README](../../README.en.md)
 
@@ -28,14 +28,14 @@
 
 I accidentally pasted the full output of `ollama show --modelfile` (Apache 2.0 license included) into `tutor-cloud`'s system prompt. The first 5 calls in my OpenRouter logs (05:33–05:34 AM and 06:24–06:25 PM) are all **before** the fix; the last one (07:28 PM) is the first run **after** stripping it down — same model (`GLM 5.4` on `Modal`), same dedicated API key.
 
-| Comparison | Before (5 req) | After (07:28 PM) | Real delta |
-| :--- | :--- | :--- | :--- |
-| Input / request | 3,272–4,879 tok (avg 3,946) | **819 tok** | **−79.2% (4.8× less)** |
-| Avg cost / request | **$0.01148** ($0.05739 total) | **$0.00284** | **−75.3% (4.0× cheaper)** |
-| Similar output (05:34 AM vs 07:28 PM) | 4,879 in / 438 out → **$0.00876** | 819 in / 384 out → **$0.00284** | **−83.2% in · −67.6% cost** |
-| Shortest reply (05:33 AM vs 07:28 PM) | 3,326 in / 96 out → **$0.00508** | 819 in / 384 out → **$0.00284** | **4× less output, yet 1.8× costlier** |
-| Calls per $10/month | ~871 (avg) / ~1,142 (05:34 AM) | **~3,526** | **3.1×–4.0× more calls** |
-| Speed · TTFT · Finish | 187.1–397.5 tok/s · 0.31–0.81s · 5× `stop` | 243.3 tok/s · 0.33s · `stop` | Steady on `Modal` |
+| Comparison | Real delta |
+| :--- | :--- |
+| Input / request | **−79.2% (4.8× less)**<br>Before (5 req): 3,272–4,879 tok (avg 3,946)<br>After (07:28 PM): **819 tok** |
+| Avg cost / request | **−75.3% (4.0× cheaper)**<br>Before (5 req): **$0.01148** ($0.05739 total)<br>After (07:28 PM): **$0.00284** |
+| Similar output (05:34 AM vs 07:28 PM) | **−83.2% in · −67.6% cost**<br>Before (5 req): 4,879 in / 438 out → **$0.00876**<br>After (07:28 PM): 819 in / 384 out → **$0.00284** |
+| Shortest reply (05:33 AM vs 07:28 PM) | **4× less output, yet 1.8× costlier**<br>Before (5 req): 3,326 in / 96 out → **$0.00508**<br>After (07:28 PM): 819 in / 384 out → **$0.00284** |
+| Calls per $10/month | **3.1×–4.0× more calls**<br>Before (5 req): ~871 (avg) / ~1,142 (05:34 AM)<br>After (07:28 PM): **~3,526** |
+| Speed · TTFT · Finish | Steady on `Modal`<br>Before (5 req): 187.1–397.5 tok/s · 0.31–0.81s · 5× `stop`<br>After (07:28 PM): 243.3 tok/s · 0.33s · `stop` |
 
 > [!TIP]
 > **The wildest row:** 05:33 AM only generated 96 tokens (4× shorter than the 07:28 PM check), yet cost almost twice as much because **91.7% of the bill was input, and about 69% of the bill was avoidable prompt bloat**. Across those 5 pre-fix calls alone, the bloated prompt burned `15,635` extra input tokens (~$0.02189, or **38.2%** of the entire pre-fix spend).

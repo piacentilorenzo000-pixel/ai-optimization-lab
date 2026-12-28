@@ -1,4 +1,4 @@
-# 🧩 Skill Gemini per risparmiare
+# Skill Gemini per risparmiare
 
 **Italiano** · [English](en/gemini-skills.md) · [Torna al README](../README.md)
 

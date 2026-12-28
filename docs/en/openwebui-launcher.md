@@ -1,4 +1,4 @@
-# 🚀 Native `OpenWebUI.exe` launcher
+# Native `OpenWebUI.exe` launcher
 
 [Italiano](../launcher-openwebui.md) · **English** · [Back to the README](../../README.en.md)
 

@@ -1,17 +1,17 @@
-# 🐞 Errori trovati e limiti
+# Errori trovati e limiti
 
 **Italiano** · [English](en/bugs-and-limits.md) · [Torna al README](../README.md)
 
 <details>
 <summary><b>Apri: bug di configurazione risolti in questi giorni</b></summary>
 
-| Errore | Causa | Fix applicato |
-| :--- | :--- | :--- |
-| Input cloud >3K tok | Dump Modelfile + Apache 2.0 | Solo blocco `SYSTEM` |
-| `presence_penalty: 1.5` | Penalizza nomi/CWE identici | Impostato a `0` |
-| `"4096"` stringa `tutor-8k` | Cast errato export/PS | Convertito `int` in Python |
-| Web/Img/Vid ON di default | Preset nuovi ereditano `true` | Script verifica `false` |
-| `localhost` lento in .NET | Timeout fallback IPv6 | Probe `127.0.0.1` / `::1` |
+| Errore | Causa |
+| :--- | :--- |
+| Input cloud >3K tok | Dump Modelfile + Apache 2.0<br>**Fix applicato:** Solo blocco `SYSTEM` |
+| `presence_penalty: 1.5` | Penalizza nomi/CWE identici<br>**Fix applicato:** Impostato a `0` |
+| `"4096"` stringa `tutor-8k` | Cast errato export/PS<br>**Fix applicato:** Convertito `int` in Python |
+| Web/Img/Vid ON di default | Preset nuovi ereditano `true`<br>**Fix applicato:** Script verifica `false` |
+| `localhost` lento in .NET | Timeout fallback IPv6<br>**Fix applicato:** Probe `127.0.0.1` / `::1` |
 
 </details>
 

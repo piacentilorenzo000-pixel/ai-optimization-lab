@@ -1,4 +1,4 @@
-# 💰 OpenRouter e audit costi
+# OpenRouter e audit costi
 
 **Italiano** · [English](en/openrouter-costs.md) · [Torna al README](../README.md)
 
@@ -28,14 +28,14 @@
 
 Avevo per sbaglio incollato tutto l'output di `ollama show --modelfile` (licenza Apache 2.0 compresa) nel system prompt di `tutor-cloud`. Le prime 5 chiamate nei log di OpenRouter (05:33–05:34 e 18:24–18:25) sono tutte **prima** del fix; l'ultima (19:28) è la prima **dopo** averlo ripulito — stesso modello (`GLM 5.4` su `Modal`), stessa API key dedicata.
 
-| Confronto | Prima (5 req) | Dopo (19:28) | Differenza reale |
-| :--- | :--- | :--- | :--- |
-| Input / richiesta | 3.272–4.879 tok (media 3.946) | **819 tok** | **−79,2% (4,8× meno)** |
-| Costo medio / chiamata | **$0.01148** ($0.05739 tot.) | **$0.00284** | **−75,3% (4,0× meno)** |
-| Risposta simile (05:34 vs 19:28) | 4.879 in / 438 out → **$0.00876** | 819 in / 384 out → **$0.00284** | **−83,2% in · −67,6% costo** |
-| Risposta corta (05:33 vs 19:28) | 3.326 in / 96 out → **$0.00508** | 819 in / 384 out → **$0.00284** | **4× meno output, ma 1,8× più cara** |
-| Chiamate con $10/mese | ~871 (media) / ~1.142 (05:34) | **~3.526** | **3,1×–4,0× in più** |
-| Velocità · TTFT · Finish | 187.1–397.5 tok/s · 0.31–0.81s · 5× `stop` | 243.3 tok/s · 0.33s · `stop` | Stabili su `Modal` |
+| Confronto | Differenza reale |
+| :--- | :--- |
+| Input / richiesta | **−79,2% (4,8× meno)**<br>Prima (5 req): 3.272–4.879 tok (media 3.946)<br>Dopo (19:28): **819 tok** |
+| Costo medio / chiamata | **−75,3% (4,0× meno)**<br>Prima (5 req): **$0.01148** ($0.05739 tot.)<br>Dopo (19:28): **$0.00284** |
+| Risposta simile (05:34 vs 19:28) | **−83,2% in · −67,6% costo**<br>Prima (5 req): 4.879 in / 438 out → **$0.00876**<br>Dopo (19:28): 819 in / 384 out → **$0.00284** |
+| Risposta corta (05:33 vs 19:28) | **4× meno output, ma 1,8× più cara**<br>Prima (5 req): 3.326 in / 96 out → **$0.00508**<br>Dopo (19:28): 819 in / 384 out → **$0.00284** |
+| Chiamate con $10/mese | **3,1×–4,0× in più**<br>Prima (5 req): ~871 (media) / ~1.142 (05:34)<br>Dopo (19:28): **~3.526** |
+| Velocità · TTFT · Finish | Stabili su `Modal`<br>Prima (5 req): 187.1–397.5 tok/s · 0.31–0.81s · 5× `stop`<br>Dopo (19:28): 243.3 tok/s · 0.33s · `stop` |
 
 > [!TIP]
 > **Il dato più assurdo:** la chiamata delle 05:33 ha scritto solo 96 token (quattro volte meno del test delle 19:28), eppure è costata quasi il doppio perché **il 91,7% della spesa era input, e circa il 69% della spesa era prompt superfluo**. Sulle 5 chiamate pre-fix si sono bruciati `15.635` token extra (~$0.02189, cioè il **38,2%** della spesa pre-fix).

@@ -30,7 +30,7 @@ tuning GPU, Open WebUI, costi su OpenRouter e skill Gemini.**
 fatto per capire dove finiscono VRAM, token e soldi e per tenere uno stack
 ordinato, privato e veloce su hardware consumer (**RTX 4060 · 8 GB**).
 
-## ⏱️ Se hai 2 minuti
+## Se hai 2 minuti
 
 **Quanto costava un errore banale.** Avevo incollato nel prompt anche una licenza intera:
 
@@ -54,7 +54,7 @@ Tre write-up dall'altro repo:
 - [Dalla v2 alla vecchia v1](https://github.com/piacentilorenzo000-pixel/appunti-bugbounty/blob/main/api-testing/05-exploiting-server-side-parameter-pollution-in-a-rest-url.md): parameter pollution in un URL REST, lab Expert
 - [Tutte le risposte dicono 200](https://github.com/piacentilorenzo000-pixel/appunti-bugbounty/blob/main/authentication-session/07-username-enumeration-account-lock.md): la password giusta riconosciuta dalla lunghezza
 
-## 🔄 Pipeline Bug Bounty
+## Pipeline Bug Bounty
 
 Flusso colorato `JS → BizLogic → Burp → Report`.
 **Regola d'oro:** l'AI non conferma mai una falla; il blocco rosso è
@@ -99,7 +99,7 @@ flowchart TB
   class OUT done
 ```
 
-## 📦 Cosa c'è qui (e perché)
+## Cosa c'è qui (e perché)
 
 **Progetto collegato:** [appunti-bugbounty](https://github.com/piacentilorenzo000-pixel/appunti-bugbounty),
 write-up IT/EN dei laboratori PortSwigger Web Security Academy
@@ -124,7 +124,7 @@ write-up IT/EN dei laboratori PortSwigger Web Security Academy
 | [`report-template.md`](core/report-template.md) | Template per i report VDP ([esempio compilato](https://github.com/piacentilorenzo000-pixel/appunti-bugbounty/blob/main/report/esempio-business-logic-05.md)) |
 | [`pre-submit-checklist.md`](core/pre-submit-checklist.md) | Checklist prima dell'invio |
 
-## ⚡ Comandi rapidi
+## Comandi rapidi
 
 ```bash
 # Clona
@@ -138,17 +138,17 @@ cp -r targets/_template targets/<nome-programma>
 python3 scripts/recon_filter.py /percorso/bundle.js --max-per-cat 25
 ```
 
-## 📖 Approfondimenti
+## Approfondimenti
 
 | Pagina | Dentro trovi |
 | :--- | :--- |
-| 🧭 [Mappa dell'ecosistema](docs/mappa-ecosistema.md) | Come si collegano Open WebUI, Ollama, OpenRouter e script |
-| 💻 [Stack locale: Qwen su RTX 4060](docs/stack-locale.md) | Variabili, curva VRAM/velocità, i 7 preset |
-| 💰 [OpenRouter e audit costi](docs/openrouter-costi.md) | Impostazioni, log delle chiamate, prima e dopo |
-| 🧩 [Skill Gemini per risparmiare](docs/skill-gemini.md) | Istruzioni riusabili e 4 regole per sprecare meno token |
-| 🤖 [Da Gemini a Claude Pro](docs/claude-code.md) | Claude Code, sviluppo di skill e come ho imparato |
-| 🚀 [Launcher nativo `OpenWebUI.exe`](docs/launcher-openwebui.md) | Il wrapper C# per Windows |
-| 🐞 [Errori trovati e limiti](docs/errori-e-limiti.md) | Bug risolti e limiti del modello locale |
+| [Mappa dell'ecosistema](docs/mappa-ecosistema.md) | Come si collegano Open WebUI, Ollama, OpenRouter e script |
+| [Stack locale: Qwen su RTX 4060](docs/stack-locale.md) | Variabili, curva VRAM/velocità, i 7 preset |
+| [OpenRouter e audit costi](docs/openrouter-costi.md) | Impostazioni, log delle chiamate, prima e dopo |
+| [Skill Gemini per risparmiare](docs/skill-gemini.md) | Istruzioni riusabili e 4 regole per sprecare meno token |
+| [Da Gemini a Claude Pro](docs/claude-code.md) | Claude Code, sviluppo di skill e come ho imparato |
+| [Launcher nativo `OpenWebUI.exe`](docs/launcher-openwebui.md) | Il wrapper C# per Windows |
+| [Errori trovati e limiti](docs/errori-e-limiti.md) | Bug risolti e limiti del modello locale |
 
 ---
 
