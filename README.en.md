@@ -46,6 +46,8 @@ private, fast stack on consumer hardware (**RTX 4060 · 8 GB**).
 
 **Where the AI still gets it wrong:** I tried it on a synthetic SaaS case and wrote down [what it found and what it missed](docs/en/bugs-and-limits.md).
 
+**Latest step:** I moved from Gemini to Claude Pro and learned to use Claude Code and to develop skills. [How I learned](docs/en/claude-code.md).
+
 Three write-ups from my other repo:
 
 - [The cart that wraps around](https://github.com/piacentilorenzo000-pixel/appunti-bugbounty/blob/main/en/business-logic/05-low-level-logic-flaw.md): 32-bit integer overflow, with the maths
@@ -144,6 +146,7 @@ python3 scripts/recon_filter.py /path/to/bundle.js --max-per-cat 25
 | 💻 [Local stack: Qwen on RTX 4060](docs/en/local-stack.md) | Variables, VRAM/speed curve, the 7 presets |
 | 💰 [OpenRouter and cost audit](docs/en/openrouter-costs.md) | Settings, call logs, before and after |
 | 🧩 [Gemini skills for token savings](docs/en/gemini-skills.md) | Reusable instructions and 4 rules to waste fewer tokens |
+| 🤖 [From Gemini to Claude Pro](docs/en/claude-code.md) | Claude Code, skill development and how I learned |
 | 🚀 [Native `OpenWebUI.exe` launcher](docs/en/openwebui-launcher.md) | The C# wrapper for Windows |
 | 🐞 [Bugs caught and limits](docs/en/bugs-and-limits.md) | Fixed bugs and limits of the local model |
 

@@ -46,6 +46,8 @@ ordinato, privato e veloce su hardware consumer (**RTX 4060 · 8 GB**).
 
 **Dove l'AI sbaglia ancora:** l'ho provata su un caso SaaS sintetico e ho scritto [cosa ha trovato e cosa ha perso](docs/errori-e-limiti.md).
 
+**Ultimo passo:** mi sono spostato da Gemini a Claude Pro e ho imparato a usare Claude Code e a sviluppare skill. [Come ho imparato](docs/claude-code.md).
+
 Tre write-up dall'altro repo:
 
 - [Il carrello che torna indietro](https://github.com/piacentilorenzo000-pixel/appunti-bugbounty/blob/main/business-logic/05-low-level-logic-flaw.md): overflow di un intero a 32 bit, conti compresi
@@ -144,6 +146,7 @@ python3 scripts/recon_filter.py /percorso/bundle.js --max-per-cat 25
 | 💻 [Stack locale: Qwen su RTX 4060](docs/stack-locale.md) | Variabili, curva VRAM/velocità, i 7 preset |
 | 💰 [OpenRouter e audit costi](docs/openrouter-costi.md) | Impostazioni, log delle chiamate, prima e dopo |
 | 🧩 [Skill Gemini per risparmiare](docs/skill-gemini.md) | Istruzioni riusabili e 4 regole per sprecare meno token |
+| 🤖 [Da Gemini a Claude Pro](docs/claude-code.md) | Claude Code, sviluppo di skill e come ho imparato |
 | 🚀 [Launcher nativo `OpenWebUI.exe`](docs/launcher-openwebui.md) | Il wrapper C# per Windows |
 | 🐞 [Errori trovati e limiti](docs/errori-e-limiti.md) | Bug risolti e limiti del modello locale |
 
