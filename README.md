@@ -10,6 +10,8 @@
 **Prove pratiche con AI locale e cloud:
 tuning GPU, Open WebUI, costi su OpenRouter e skill Gemini.**
 
+<p><img src="assets/avatar.png" width="96" alt="Avatar: Daredevil"></p>
+
 _Ideato, scritto e promptato da me. Mappato con Claude Code._
 
 <p align="center">
