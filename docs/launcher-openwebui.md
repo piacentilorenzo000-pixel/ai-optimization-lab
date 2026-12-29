@@ -2,8 +2,8 @@
 
 **Italiano** · [English](en/openwebui-launcher.md) · [Torna al README](../README.md)
 
-Wrapper desktop **C# (.NET Framework 4.x)** per aprire Open WebUI come
-app pulita al posto di tenere schede browser sparse:
+Un programma **C# (.NET Framework 4.x)** che apre Open WebUI come app,
+così non ho schede del browser sparse:
 - Singola istanza + icona barra dedicata (`Mutex` + `AppUserModelID`).
 - Barra titolo DWM scura + `--force-dark-mode`.
 - Probe diretti `127.0.0.1` e `::1` al posto di `localhost` (no lag IPv6).

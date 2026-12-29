@@ -2,8 +2,8 @@
 
 [Italiano](../skill-gemini.md) · **English** · [Back to the README](../../README.en.md)
 
-Persistent, modular instructions activated by short keywords, so hardware,
-paths and conventions are not repeated in every new chat:
+Saved instructions that start with a short word, so I don't have to repeat
+hardware, paths and conventions in every new chat:
 
 | Trigger / Skill | What it handles | What it saves |
 | :--- | :--- | :--- |

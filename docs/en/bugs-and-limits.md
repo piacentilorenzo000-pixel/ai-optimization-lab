@@ -16,7 +16,7 @@
 </details>
 
 <details>
-<summary><b>Open: honestly where the local model still misses</b></summary>
+<summary><b>Open: where the local model still misses</b></summary>
 
 - **Synthetic SaaS test** (checkout + finalize + RAG copilot + `pk_live_`):
   caught `discount_pct`, `/finalize` (`status: "approved"`), `org_a`,
@@ -25,6 +25,6 @@
   and underrated cross-tenant BOLA as *Medium*.
 - **RAG IT/EN friction:** `all-MiniLM-L6-v2` struggles with mixed-language
   queries; manually call `#vdp-core` when citations are empty.
-- **Golden rule:** a `200 OK` proves nothing until verified in Burp.
+- **Rule:** a `200 OK` proves nothing until verified in Burp.
 
 </details>

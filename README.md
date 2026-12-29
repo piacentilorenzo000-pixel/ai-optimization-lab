@@ -60,8 +60,8 @@ Tre write-up dall'altro repo:
 
 ## Pipeline Bug Bounty
 
-Flusso colorato `JS → BizLogic → Burp → Report`.
-**Regola d'oro:** l'AI non conferma mai una falla; il blocco rosso è
+Il giro è `JS → BizLogic → Burp → Report`.
+**Regola:** l'AI non conferma mai una falla; il blocco rosso è
 sempre la verifica manuale.
 
 **Dove finiscono i dati:** i profili `vdp-*` girano solo in locale. In cloud

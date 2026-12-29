@@ -16,7 +16,7 @@
 </details>
 
 <details>
-<summary><b>Apri: onestamente dove il modello locale sbaglia ancora</b></summary>
+<summary><b>Apri: dove il modello locale sbaglia ancora</b></summary>
 
 - **Test SaaS sintetico** (checkout + finalize + copilot RAG + `pk_live_`):
   ha azzeccato `discount_pct`, `/finalize` (`status: "approved"`),
@@ -26,7 +26,7 @@
   *Medio*.
 - **Attrito RAG IT/EN:** `all-MiniLM-L6-v2` fatica mescolando italiano e
   keyword inglesi; se mancano citazioni, richiama `#vdp-core` a mano.
-- **Regola d'oro:** un `200 OK` non dimostra nulla finché non lo verifichi
+- **Regola:** un `200 OK` non dimostra nulla finché non lo verifichi
   in Burp Repeater.
 
 </details>

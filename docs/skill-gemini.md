@@ -2,8 +2,8 @@
 
 **Italiano** · [English](en/gemini-skills.md) · [Torna al README](../README.md)
 
-Istruzioni persistenti modulari attivate da parole chiave corte, così non
-si ripetono hardware, percorsi e convenzioni a ogni nuova chat:
+Istruzioni salvate che si attivano con una parola corta, così non devo
+ripetere hardware, percorsi e convenzioni a ogni nuova chat:
 
 | Trigger / Skill | Cosa gestisce | Cosa risparmia |
 | :--- | :--- | :--- |

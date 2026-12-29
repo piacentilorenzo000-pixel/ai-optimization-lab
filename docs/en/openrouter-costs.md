@@ -40,7 +40,7 @@ I accidentally pasted the full output of `ollama show --modelfile` (Apache 2.0 l
 > [!TIP]
 > **The wildest row:** 05:33 AM only generated 96 tokens (4× shorter than the 07:28 PM check), yet cost almost twice as much because **91.7% of the bill was input, and about 69% of the bill was avoidable prompt bloat**. Across those 5 pre-fix calls alone, the bloated prompt burned `15,635` extra input tokens (~$0.02189, or **38.2%** of the entire pre-fix spend).
 
-<details><summary>Full breakdown and fair check on the two longer replies</summary>
+<details><summary>All the details and a check on the two longer replies</summary>
 
 - The 06:24 PM (3,360 out, $0.0211) and 06:25 PM (2,042 out, $0.0143) calls also had much longer answers. Holding their output constant and swapping only the input to 819 tok would still have cut them from ~$0.02107 to ~$0.01593 (−24.4%) and from ~$0.01425 to ~$0.01013 (−28.9%).
 - **24h total (all 6 calls):** 20,549 in / 7,131 out (27,680 tok), ~$0.06023 ($0.06015 exact at `Modal`'s `$1.40/1M` input, `$4.40/1M` output, `0` cached tokens).

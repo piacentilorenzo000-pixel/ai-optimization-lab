@@ -2,8 +2,8 @@
 
 [Italiano](../launcher-openwebui.md) · **English** · [Back to the README](../../README.en.md)
 
-**C# (.NET Framework 4.x)** desktop wrapper that opens Open WebUI as a clean
-app instead of scattered browser tabs:
+A **C# (.NET Framework 4.x)** program that opens Open WebUI as an app,
+so I don't have browser tabs all over the place:
 - Single instance + dedicated taskbar icon (`Mutex` + `AppUserModelID`).
 - Dark DWM title bar + `--force-dark-mode`.
 - Direct `127.0.0.1` and `::1` probes instead of `localhost` (no IPv6 lag).

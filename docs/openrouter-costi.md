@@ -40,7 +40,7 @@ Avevo per sbaglio incollato tutto l'output di `ollama show --modelfile` (licenza
 > [!TIP]
 > **Il dato più assurdo:** la chiamata delle 05:33 ha scritto solo 96 token (quattro volte meno del test delle 19:28), eppure è costata quasi il doppio perché **il 91,7% della spesa era input, e circa il 69% della spesa era prompt superfluo**. Sulle 5 chiamate pre-fix si sono bruciati `15.635` token extra (~$0.02189, cioè il **38,2%** della spesa pre-fix).
 
-<details><summary>Dettagli completi e controllo onesto sulle due risposte lunghe</summary>
+<details><summary>Dettagli completi e controllo sulle due risposte lunghe</summary>
 
 - Nelle chiamate delle 18:24 (3.360 out, $0.0211) e 18:25 (2.042 out, $0.0143) ha pesato molto anche l'output lungo. Tenendo fermi quei due output e tagliando solo l'input a 819 tok sarebbero scese comunque da ~$0.02107 a ~$0.01593 (−24,4%) e da ~$0.01425 a ~$0.01013 (−28,9%).
 - **Totale 24h (tutte e 6 le chiamate):** 20.549 in / 7.131 out (27.680 tok), ~$0.06023 ($0.06015 esatti a tariffa `Modal`: `$1.40/1M` input, `$4.40/1M` output, `0` cached tokens).

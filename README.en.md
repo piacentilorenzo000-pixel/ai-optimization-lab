@@ -61,7 +61,7 @@ Three write-ups from my other repo:
 ## Bug Bounty Pipeline
 
 `JS → BizLogic → Burp → Report` flow.
-**Golden rule:** the AI never confirms a bug; the red block is always the
+**Rule:** the AI never confirms a bug; the red block is always the
 manual check.
 
 **Where the data goes:** the `vdp-*` profiles run locally only. The cloud
