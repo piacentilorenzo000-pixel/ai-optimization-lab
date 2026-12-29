@@ -5,7 +5,7 @@
 Between the evening of 27 and the morning of 28 December 2026 I moved from
 **Gemini** to **Claude Pro**, to give me a hand with documentation.
 
-> The words and the knowledge are always my own.
+> The experiments and the knowledge are mine; Claude also helps me write and correct.
 
 | Step | What I did |
 | :--- | :--- |

@@ -12,7 +12,7 @@ GPU tuning, Open WebUI, OpenRouter costs and Gemini skills.**
 
 <p><img src="assets/avatar.png" width="96" alt="Avatar: Daredevil"></p>
 
-_Conceived, written and prompted by me. Mapped with Claude Code._
+_Project and experiments are mine. Claude Code helped me with structure, graphics, text review and some corrections._
 
 <p align="center">
   <a href="https://ollama.com"><img src="assets/badges/ollama.svg" height="28" alt="OLLAMA | QWEN3.5:9B"></a>

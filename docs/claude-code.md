@@ -5,7 +5,7 @@
 Tra la sera del 27 e la mattina del 28 dicembre 2026 mi sono spostato da
 **Gemini** a **Claude Pro**, per darmi una mano nella documentazione.
 
-> Le parole e le conoscenze restano sempre le mie.
+> Le prove e le conoscenze sono mie; Claude mi aiuta anche a scrivere e correggere.
 
 | Passo | Cosa ho fatto |
 | :--- | :--- |
